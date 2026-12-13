@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Искатель огня — граф сюжета</title>
+<style>body{background:#1b1721;color:#f8eedb;font:16px system-ui;margin:1.5rem}a{color:#ffd27f}.mermaid{overflow:auto;background:#292333;padding:1rem}.mermaid img{object-fit:cover;border-radius:.3rem}.mermaid svg{max-width:none!important}</style>
+<h1>Искатель огня — граф сюжета</h1>
+<p>Стрелки показывают переходы и варианты выбора. Золотом отмечены концовки.</p>
+<p><a href="index.html">Открыть новеллу</a></p>
+<pre class="mermaid">flowchart TD
+n_prologue["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пролог&lt;/b&gt;"]
+n_trial["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен тянет ладони к Чаше. Последняя искра касается старого ожога&lt;/b&gt;"]
+n_honest["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я не удержал искру. Дайте мне отойти.&lt;/b&gt;"]
+n_blame["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кто-то толкнул меня у Чаши!&lt;/b&gt;"]
+n_well["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца сверстники догоняют Кайрена. Альдар заслоняет ему дорогу&lt;/b&gt;"]
+n_gratitude["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Спасибо. Я этого не забуду.&lt;/b&gt;"]
+n_dismiss["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я мог справиться сам.&lt;/b&gt;"]
+n_forgeNight["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Сто ударов. Считай каждый.&lt;/b&gt;"]
+n_practice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;К сотому удару железо под молотом больше не ведёт в сторону.&lt;/b&gt;"]
+n_overtime["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;overtime&lt;/b&gt;"]
+n_herbs["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне нужны травы для настойки. Поможешь?&lt;/b&gt;"]
+n_helpLira["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Лира даёт Кайрену настойку. Руки перестают дрожать после тяжёлой н&lt;/b&gt;"]
+n_road["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь дружит с тем, кто дышит.&lt;/b&gt;"]
+n_lesson["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Выдохни перед ударом. Молот попадёт туда, куда ты смотришь.&lt;/b&gt;"]
+n_ford["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У ворот Каменного Брода девочка пытается вытащить колесо телеги из&lt;/b&gt;"]
+n_cart["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Колесо высвобождается. Девочка указывает короткую дорогу к рынку.&lt;/b&gt;"]
+n_market["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне&lt;/b&gt;"]
+n_fairTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;fairTrade&lt;/b&gt;"]
+n_falseTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;falseTrade&lt;/b&gt;"]
+n_bog["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У болотного фонаря туман складывается в фигуру в капюшоне. Из-под &lt;/b&gt;"]
+n_respect["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Глаза исчезают в тумане. Туманница освобождает тропу.&lt;/b&gt;"]
+n_detour["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R1&lt;/b&gt;"]
+n_guild["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;За дверями гильдии видна Доска имён. За спиной слышатся шаги.&lt;/b&gt;"]
+n_guildMeeting["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне сказали, что на твоём Испытании погасла Чаша. Расскажи, как эт&lt;/b&gt;"]
+n_tellTruth["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь погас у меня в ладонях. Я до сих пор не понимаю почему.&lt;/b&gt;"]
+n_addColor["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;В Чаше и до меня почти ничего не осталось. Любого ждало бы то же.&lt;/b&gt;"]
+n_workshop["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Не держи заготовку голой рукой. Поможешь заново зажать её?&lt;/b&gt;"]
+n_aldarReturnsFavor["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца ты меня выслушал. Если в цехе будут вопросы, скажу, что &lt;/b&gt;"]
+n_workshopChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Помочь Альдару с заготовкой&lt;/b&gt;"]
+n_helpAldar["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Вот теперь держится. Спасибо.&lt;/b&gt;"]
+n_meetTorna["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Так это ты из Плесов? Чаша тебя не запомнила, зато весь цех уже зн&lt;/b&gt;"]
+n_holdTongue["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен проверяет крепление молота и возвращается к работе.&lt;/b&gt;"]
+n_snapAtTorna["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;На турнире посмотрим, кто тут запоминается.&lt;/b&gt;"]
+n_tournament["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка ведёт в сторону. До сигнала судьи остался один удар.&lt;/b&gt;"]
+n_tournamentReturn["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R-A&lt;/b&gt;"]
+n_tournamentSuccess["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Судья проводит пальцем по ровному краю изделия и отмечает работу К&lt;/b&gt;"]
+n_afterTournament["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У тебя в сумке чужая застёжка. Её уже ищут.&lt;/b&gt;"]
+n_returnFind["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;returnFind&lt;/b&gt;"]
+n_hideFind["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;hideFind&lt;/b&gt;"]
+n_offer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Работу запишут на меня. Зато я проведу тебя туда, куда одиночке вх&lt;/b&gt;"]
+n_refuseOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;refuseOffer&lt;/b&gt;"]
+n_acceptOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;acceptOffer&lt;/b&gt;"]
+n_night["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Накануне Совета в кузнице холодно. Кайрен смотрит на оберег Лиры и&lt;/b&gt;"]
+n_reflect["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;reflect&lt;/b&gt;"]
+n_route["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Четыре пути&lt;/b&gt;"]
+n_exile["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельный Шип&lt;/b&gt;"]
+n_meetVulture["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельная птица цепляется когтями за камень. На тропу выходят отве&lt;/b&gt;"]
+n_shareFood["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Стервятник складывает крылья. Отверженные пропускают Кайрена к сво&lt;/b&gt;"]
+n_takeFood["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Птица бьёт крыльями. Камни засыпают тропу, и Кайрен возвращается в&lt;/b&gt;"]
+n_exileReturn["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R2&lt;/b&gt;"]
+n_traveler["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Странствующий работник&lt;/b&gt;"]
+n_giveWater["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Ремеслу дорога всегда найдётся. Даже если гильдия её не видит.&lt;/b&gt;"]
+n_guard["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Служба у Фаррана&lt;/b&gt;"]
+n_report["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фарран принимает показания и отправляет их в Совет.&lt;/b&gt;"]
+n_keepQuiet["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен промолчит о поборах. На тренировке он ещё может показать, ч&lt;/b&gt;"]
+n_drill["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Во время учебного боя напарник теряет равновесие.&lt;/b&gt;"]
+n_drillQuiet["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Во время учебного боя напарник теряет равновесие.&lt;/b&gt;"]
+n_drillFailed["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрена отправляют в наряд вне очереди. Повторного боя не будет.&lt;/b&gt;"]
+n_council["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Путь к Молитвенной Печи&lt;/b&gt;"]
+n_catacombs["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У решётки с огнём стоит каменный Палач. Повязка скрывает его глаза&lt;/b&gt;"]
+n_liftRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фигура оседает в пыль, и путь к Печи открывается.&lt;/b&gt;"]
+n_tearRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Камень закрывает вход. Кайрен возвращается в зал Совета.&lt;/b&gt;"]
+n_councilReturn["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R3&lt;/b&gt;"]
+n_furnace["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пламя тянется к дверце, а заслонка едва двигается.&lt;/b&gt;"]
+n_furnaceRetry["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Посмотри, куда тянется пламя. Ему нужен воздух снизу.&lt;/b&gt;"]
+n_expose["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Подумай, Кайрен. Совет услышит только одну версию.&lt;/b&gt;"]
+n_evidence["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен предъявляет свидетельства. Совет отстраняет Мару от должнос&lt;/b&gt;"]
+n_pact["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Скрытая ветка сговора&lt;/b&gt;"]
+n_confess["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен перед Советом рассказывает, как получил печать.&lt;/b&gt;"]
+n_conceal["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;conceal&lt;/b&gt;"]
+n_conclusion["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Совет заканчивает заседание. Кайрен решает вернуться домой и работ&lt;/b&gt;"]
+n_endingNames["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Имя на Доске&lt;/b&gt;"]:::ending
+n_endingAsh["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельная заря&lt;/b&gt;"]:::ending
+n_endingCraft["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мастер&lt;/b&gt;"]:::ending
+n_endingQuiet["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Тихий огонь&lt;/b&gt;"]:::ending
+n_endingSeal["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пустой с печатью&lt;/b&gt;"]:::ending
+n_credits["&lt;b&gt;Конец&lt;/b&gt;"]
+n_prologue --&gt; n_trial
+n_trial --&gt; |"Признать неудачу"| n_honest
+n_trial --&gt; |"Обвинить человека у Чаши"| n_blame
+n_honest --&gt; n_well
+n_blame --&gt; n_well
+n_well --&gt; |"Поблагодарить Альдара"| n_gratitude
+n_well --&gt; |"Ответить резко"| n_dismiss
+n_gratitude --&gt; n_forgeNight
+n_dismiss --&gt; n_forgeNight
+n_forgeNight --&gt; |"Взяться за молот"| n_practice
+n_forgeNight --&gt; |"Уйти спать"| n_herbs
+n_practice --&gt; |"Остаться ещё на час"| n_overtime
+n_practice --&gt; |"Закончить на сегодня"| n_herbs
+n_overtime --&gt; n_herbs
+n_herbs --&gt; |"Собрать травы"| n_helpLira
+n_herbs --&gt; |"Отправиться в путь"| n_road
+n_helpLira --&gt; n_road
+n_road --&gt; |"Расспросить Странника"| n_lesson
+n_road --&gt; |"Идти дальше"| n_ford
+n_lesson --&gt; n_ford
+n_ford --&gt; |"Помочь с телегой"| n_cart
+n_ford --&gt; |"Пройти к лавке Веска"| n_market
+n_cart --&gt; n_market
+n_market --&gt; |"Показать трещину"| n_fairTrade
+n_market --&gt; |"Скрыть изъян"| n_falseTrade
+n_fairTrade --&gt; n_bog
+n_falseTrade --&gt; n_bog
+n_bog --&gt; |"Подождать и пройти тихо"| n_respect
+n_bog --&gt; |"Рвануть через топь"| n_detour
+n_respect --&gt; n_guild
+n_detour --&gt; n_guild
+n_guild --&gt; n_guildMeeting
+n_guildMeeting --&gt; |"Честно рассказать о неудаче"| n_tellTruth
+n_guildMeeting --&gt; |"Приукрасить историю"| n_addColor
+n_tellTruth --&gt; n_workshop
+n_addColor --&gt; n_workshop
+n_workshop --&gt; |"Турнир уже закрыт"| n_afterTournament
+n_workshop --&gt; |"Альдар помнит благодарность"| n_aldarReturnsFavor
+n_workshop --&gt; n_workshopChoice
+n_aldarReturnsFavor --&gt; n_workshopChoice
+n_workshopChoice --&gt; |"Помочь Альдару с заготовкой"| n_helpAldar
+n_workshopChoice --&gt; |"Вернуться к своей работе"| n_meetTorna
+n_helpAldar --&gt; n_meetTorna
+n_meetTorna --&gt; |"Выдержать насмешку"| n_holdTongue
+n_meetTorna --&gt; |"Ответить Торне"| n_snapAtTorna
+n_holdTongue --&gt; n_tournament
+n_snapAtTorna --&gt; n_tournament
+n_tournament --&gt; |"Остановиться и выровнять заготовку"| n_tournamentSuccess
+n_tournament --&gt; |"Ударить, пока есть время"| n_tournamentReturn
+n_tournamentReturn --&gt; n_workshop
+n_tournamentSuccess --&gt; n_afterTournament
+n_afterTournament --&gt; |"Вернуть находку"| n_returnFind
+n_afterTournament --&gt; |"Спрятать находку"| n_hideFind
+n_returnFind --&gt; n_offer
+n_hideFind --&gt; n_offer
+n_offer --&gt; |"Отказаться от сделки"| n_refuseOffer
+n_offer --&gt; |"Принять печать гильдии"| n_acceptOffer
+n_refuseOffer --&gt; n_night
+n_acceptOffer --&gt; n_pact
+n_night --&gt; |"Разобрать свои ошибки за день"| n_reflect
+n_night --&gt; |"Лечь спать"| n_route
+n_reflect --&gt; n_route
+n_route --&gt; |"Отправиться к отверженным на Пепельный Шип"| n_exile
+n_route --&gt; |"Искать работу на дорогах королевства"| n_traveler
+n_route --&gt; |"Пойти на службу к Фаррану"| n_guard
+n_route --&gt; |"Попросить испытания у Молитвенной Печи"| n_council
+n_exile --&gt; n_meetVulture
+n_meetVulture --&gt; |"Поделиться пайком"| n_shareFood
+n_meetVulture --&gt; |"Отнять припасы"| n_takeFood
+n_shareFood --&gt; n_endingAsh
+n_takeFood --&gt; n_exileReturn
+n_exileReturn --&gt; n_endingSeal
+n_traveler --&gt; |"Поделиться водой"| n_giveWater
+n_traveler --&gt; |"Пройти мимо"| n_endingQuiet
+n_giveWater --&gt; n_endingQuiet
+n_guard --&gt; |"Рассказать о поборах"| n_report
+n_guard --&gt; |"Промолчать"| n_keepQuiet
+n_report --&gt; n_drill
+n_keepQuiet --&gt; n_drillQuiet
+n_drill --&gt; |"Прикрыть напарника и удержать строй"| n_endingCraft
+n_drill --&gt; |"Гнаться за победой в одиночку"| n_drillFailed
+n_drillQuiet --&gt; |"Прикрыть напарника и удержать строй"| n_endingQuiet
+n_drillQuiet --&gt; |"Гнаться за победой в одиночку"| n_drillFailed
+n_drillFailed --&gt; n_endingQuiet
+n_council --&gt; n_catacombs
+n_catacombs --&gt; |"Бережно снять ленты"| n_liftRibbons
+n_catacombs --&gt; |"Сорвать ленты"| n_tearRibbons
+n_liftRibbons --&gt; n_furnace
+n_tearRibbons --&gt; n_councilReturn
+n_councilReturn --&gt; n_conclusion
+n_furnace --&gt; |"Приоткрыть нижнюю заслонку"| n_expose
+n_furnace --&gt; |"Открыть дверцу шире"| n_furnaceRetry
+n_furnaceRetry --&gt; |"Последовать совету Ансельма"| n_expose
+n_furnaceRetry --&gt; |"Остановить испытание"| n_conclusion
+n_expose --&gt; |"Предъявить свидетельства"| n_evidence
+n_expose --&gt; |"Уступить Маре"| n_conclusion
+n_evidence --&gt; n_endingNames
+n_pact --&gt; |"Сознаться публично"| n_confess
+n_pact --&gt; |"Промолчать"| n_conceal
+n_confess --&gt; n_endingQuiet
+n_conceal --&gt; n_endingSeal
+n_conclusion --&gt; n_endingQuiet
+n_endingNames --&gt; n_credits
+n_endingAsh --&gt; n_credits
+n_endingCraft --&gt; n_credits
+n_endingQuiet --&gt; n_credits
+n_endingSeal --&gt; n_credits
+classDef ending fill:#544028,stroke:#e4b85c,color:#fff;</pre>
+<script src="lib/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:"loose",theme:"dark",maxEdges:500,flowchart:{useMaxWidth:false,htmlLabels:true}});</script>
+</html>
