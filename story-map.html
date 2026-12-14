@@ -5,47 +5,67 @@
 <h1>Искатель огня — граф сюжета</h1>
 <p>Стрелки показывают переходы и варианты выбора. Золотом отмечены концовки.</p>
 <p><a href="index.html">Открыть новеллу</a></p>
-<pre class="mermaid">flowchart TD
+<pre class="mermaid">flowchart LR
 n_prologue["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пролог&lt;/b&gt;"]
 n_trial["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен тянет ладони к Чаше. Последняя искра касается старого ожога&lt;/b&gt;"]
 n_honest["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я не удержал искру. Дайте мне отойти.&lt;/b&gt;"]
 n_blame["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кто-то толкнул меня у Чаши!&lt;/b&gt;"]
-n_well["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца сверстники догоняют Кайрена. Альдар заслоняет ему дорогу&lt;/b&gt;"]
+n_well["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;admitted == 1&lt;/b&gt;"]
+n_wellWitness["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен сам доносит до старосты весть о погасшей Чаше. Староста зап&lt;/b&gt;"]
+n_wellChoice["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца сверстники догоняют Кайрена. Альдар заслоняет ему дорогу&lt;/b&gt;"]
 n_gratitude["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Спасибо. Я этого не забуду.&lt;/b&gt;"]
 n_dismiss["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я мог справиться сам.&lt;/b&gt;"]
 n_forgeNight["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Сто ударов. Считай каждый.&lt;/b&gt;"]
 n_practice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;К сотому удару железо под молотом больше не ведёт в сторону.&lt;/b&gt;"]
-n_overtime["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;overtime&lt;/b&gt;"]
+n_overtime["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;К концу лишнего часа Кайрен выковывает запасную скобу и берёт её с&lt;/b&gt;"]
 n_herbs["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне нужны травы для настойки. Поможешь?&lt;/b&gt;"]
 n_helpLira["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Лира даёт Кайрену настойку. Руки перестают дрожать после тяжёлой н&lt;/b&gt;"]
-n_road["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь дружит с тем, кто дышит.&lt;/b&gt;"]
+n_road["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;herbalKit == 1&lt;/b&gt;"]
+n_roadMedicine["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У дорожного камня Старец обжёг ладонь. Кайрен перевязывает её с по&lt;/b&gt;"]
+n_roadChoice["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь дружит с тем, кто дышит.&lt;/b&gt;"]
 n_lesson["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Выдохни перед ударом. Молот попадёт туда, куда ты смотришь.&lt;/b&gt;"]
 n_ford["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У ворот Каменного Брода девочка пытается вытащить колесо телеги из&lt;/b&gt;"]
 n_cart["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Колесо высвобождается. Девочка указывает короткую дорогу к рынку.&lt;/b&gt;"]
-n_market["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне&lt;/b&gt;"]
+n_marketWitness["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Девочка приводит владельца телеги. Он поручается за Кайрена перед &lt;/b&gt;"]
+n_market["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;cartHelp == 1&lt;/b&gt;"]
+n_marketTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне&lt;/b&gt;"]
 n_fairTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;fairTrade&lt;/b&gt;"]
-n_falseTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;falseTrade&lt;/b&gt;"]
+n_falseTrade["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Скоба ломается при проверке. Веск оставляет товар у себя и отказыв&lt;/b&gt;"]
 n_bog["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У болотного фонаря туман складывается в фигуру в капюшоне. Из-под &lt;/b&gt;"]
 n_respect["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Глаза исчезают в тумане. Туманница освобождает тропу.&lt;/b&gt;"]
 n_detour["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R1&lt;/b&gt;"]
-n_guild["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;За дверями гильдии видна Доска имён. За спиной слышатся шаги.&lt;/b&gt;"]
+n_bogReturn["&lt;img width='104' height='76' src='assets/backgrounds/marsh.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен снова у болотного фонаря. Прежняя тропа ушла под воду, и до&lt;/b&gt;"]
+n_guild["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tradeOpen == 1&lt;/b&gt;"]
+n_guildSponsor["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск заранее отправил записку о честной торговле. По ней Кайрена п&lt;/b&gt;"]
+n_guildOutside["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;За дверями гильдии видна Доска имён. За спиной слышатся шаги.&lt;/b&gt;"]
 n_guildMeeting["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне сказали, что на твоём Испытании погасла Чаша. Расскажи, как эт&lt;/b&gt;"]
 n_tellTruth["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь погас у меня в ладонях. Я до сих пор не понимаю почему.&lt;/b&gt;"]
 n_addColor["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;В Чаше и до меня почти ничего не осталось. Любого ждало бы то же.&lt;/b&gt;"]
-n_workshop["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Не держи заготовку голой рукой. Поможешь заново зажать её?&lt;/b&gt;"]
+n_workshop["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tournamentLost == 1&lt;/b&gt;"]
+n_guildReview["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Твои слова о Чаше подтверждены. Вот свободное место у горна.&lt;/b&gt;"]
+n_workshopTraining["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен пропустил сто ударов. Прежде чем пустить его к заготовке, м&lt;/b&gt;"]
+n_workshopReady["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Не держи заготовку голой рукой. Поможешь заново зажать её?&lt;/b&gt;"]
 n_aldarReturnsFavor["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца ты меня выслушал. Если в цехе будут вопросы, скажу, что &lt;/b&gt;"]
 n_workshopChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Помочь Альдару с заготовкой&lt;/b&gt;"]
 n_helpAldar["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Вот теперь держится. Спасибо.&lt;/b&gt;"]
-n_meetTorna["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Так это ты из Плесов? Чаша тебя не запомнила, зато весь цех уже зн&lt;/b&gt;"]
+n_meetTorna["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;aldarHelp == 1&lt;/b&gt;"]
+n_tornaTogether["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка, которую они закрепили вдвоём, выдерживает проверку. Аль&lt;/b&gt;"]
+n_tornaChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Так это ты из Плесов? Чаша тебя не запомнила, зато весь цех уже зн&lt;/b&gt;"]
 n_holdTongue["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен проверяет крепление молота и возвращается к работе.&lt;/b&gt;"]
 n_snapAtTorna["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;На турнире посмотрим, кто тут запоминается.&lt;/b&gt;"]
-n_tournament["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка ведёт в сторону. До сигнала судьи остался один удар.&lt;/b&gt;"]
+n_tournament["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;extraHour == 1&lt;/b&gt;"]
+n_tournamentSpare["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен достаёт запасную скобу, выкованную после сотого удара, и за&lt;/b&gt;"]
+n_tournamentCalmCheck["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tornaCalm == 1&lt;/b&gt;"]
+n_tournamentTip["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Ты не стал спорить у стола. Посмотри на край: выправляй его с сере&lt;/b&gt;"]
+n_tournamentChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка ведёт в сторону. До сигнала судьи остался один удар.&lt;/b&gt;"]
 n_tournamentReturn["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R-A&lt;/b&gt;"]
 n_tournamentSuccess["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Судья проводит пальцем по ровному краю изделия и отмечает работу К&lt;/b&gt;"]
 n_afterTournament["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У тебя в сумке чужая застёжка. Её уже ищут.&lt;/b&gt;"]
 n_returnFind["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;returnFind&lt;/b&gt;"]
-n_hideFind["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;hideFind&lt;/b&gt;"]
-n_offer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Работу запишут на меня. Зато я проведу тебя туда, куда одиночке вх&lt;/b&gt;"]
+n_hideFind["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Вещь остаётся в сумке. Фарран велит Кайрену явиться в Совет через &lt;/b&gt;"]
+n_offer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;foundReturned == 1&lt;/b&gt;"]
+n_offerWithWitness["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фарран приводит владельца застёжки. Тот подтверждает, что Кайрен в&lt;/b&gt;"]
+n_offerChoice["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Работу запишут на меня. Зато я проведу тебя туда, куда одиночке вх&lt;/b&gt;"]
 n_refuseOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;refuseOffer&lt;/b&gt;"]
 n_acceptOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;acceptOffer&lt;/b&gt;"]
 n_night["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Накануне Совета в кузнице холодно. Кайрен смотрит на оберег Лиры и&lt;/b&gt;"]
@@ -69,7 +89,9 @@ n_catacombs["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.p
 n_liftRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фигура оседает в пыль, и путь к Печи открывается.&lt;/b&gt;"]
 n_tearRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Камень закрывает вход. Кайрен возвращается в зал Совета.&lt;/b&gt;"]
 n_councilReturn["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R3&lt;/b&gt;"]
-n_furnace["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пламя тянется к дверце, а заслонка едва двигается.&lt;/b&gt;"]
+n_furnace["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;breathing == 1&lt;/b&gt;"]
+n_furnaceBreath["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен вспоминает урок Старца и задерживает руку на выдохе. Сквозн&lt;/b&gt;"]
+n_furnaceChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пламя тянется к дверце, а заслонка едва двигается.&lt;/b&gt;"]
 n_furnaceRetry["&lt;img width='104' height='76' src='assets/backgrounds/catacombs.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Посмотри, куда тянется пламя. Ему нужен воздух снизу.&lt;/b&gt;"]
 n_expose["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Подумай, Кайрен. Совет услышит только одну версию.&lt;/b&gt;"]
 n_evidence["&lt;img width='104' height='76' src='assets/backgrounds/council-hall.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен предъявляет свидетельства. Совет отстраняет Мару от должнос&lt;/b&gt;"]
@@ -88,8 +110,11 @@ n_trial --&gt; |"Признать неудачу"| n_honest
 n_trial --&gt; |"Обвинить человека у Чаши"| n_blame
 n_honest --&gt; n_well
 n_blame --&gt; n_well
-n_well --&gt; |"Поблагодарить Альдара"| n_gratitude
-n_well --&gt; |"Ответить резко"| n_dismiss
+n_well --&gt; |"admitted == 1"| n_wellWitness
+n_well --&gt; n_wellChoice
+n_wellWitness --&gt; n_wellChoice
+n_wellChoice --&gt; |"Поблагодарить Альдара"| n_gratitude
+n_wellChoice --&gt; |"Ответить резко"| n_dismiss
 n_gratitude --&gt; n_forgeNight
 n_dismiss --&gt; n_forgeNight
 n_forgeNight --&gt; |"Взяться за молот"| n_practice
@@ -100,46 +125,73 @@ n_overtime --&gt; n_herbs
 n_herbs --&gt; |"Собрать травы"| n_helpLira
 n_herbs --&gt; |"Отправиться в путь"| n_road
 n_helpLira --&gt; n_road
-n_road --&gt; |"Расспросить Странника"| n_lesson
-n_road --&gt; |"Идти дальше"| n_ford
+n_road --&gt; |"herbalKit == 1"| n_roadMedicine
+n_road --&gt; n_roadChoice
+n_roadMedicine --&gt; n_roadChoice
+n_roadChoice --&gt; |"Расспросить Странника"| n_lesson
+n_roadChoice --&gt; |"Идти дальше"| n_ford
 n_lesson --&gt; n_ford
 n_ford --&gt; |"Помочь с телегой"| n_cart
 n_ford --&gt; |"Пройти к лавке Веска"| n_market
 n_cart --&gt; n_market
-n_market --&gt; |"Показать трещину"| n_fairTrade
-n_market --&gt; |"Скрыть изъян"| n_falseTrade
+n_marketWitness --&gt; n_marketTrade
+n_market --&gt; |"cartHelp == 1"| n_marketWitness
+n_market --&gt; n_marketTrade
+n_marketTrade --&gt; |"Показать трещину"| n_fairTrade
+n_marketTrade --&gt; |"Скрыть изъян"| n_falseTrade
 n_fairTrade --&gt; n_bog
 n_falseTrade --&gt; n_bog
 n_bog --&gt; |"Подождать и пройти тихо"| n_respect
 n_bog --&gt; |"Рвануть через топь"| n_detour
 n_respect --&gt; n_guild
-n_detour --&gt; n_guild
-n_guild --&gt; n_guildMeeting
+n_detour --&gt; n_bogReturn
+n_bogReturn --&gt; n_guild
+n_guild --&gt; |"tradeOpen == 1"| n_guildSponsor
+n_guild --&gt; n_guildOutside
+n_guildSponsor --&gt; n_guildMeeting
+n_guildOutside --&gt; n_guildMeeting
 n_guildMeeting --&gt; |"Честно рассказать о неудаче"| n_tellTruth
 n_guildMeeting --&gt; |"Приукрасить историю"| n_addColor
 n_tellTruth --&gt; n_workshop
 n_addColor --&gt; n_workshop
 n_workshop --&gt; |"Турнир уже закрыт"| n_afterTournament
-n_workshop --&gt; |"Альдар помнит благодарность"| n_aldarReturnsFavor
-n_workshop --&gt; n_workshopChoice
+n_workshop --&gt; |"maraTruth == 1"| n_guildReview
+n_workshop --&gt; n_workshopTraining
+n_guildReview --&gt; n_workshopTraining
+n_workshopTraining --&gt; |"trained == 1"| n_workshopReady
+n_workshopTraining --&gt; n_workshopReady
+n_workshopReady --&gt; |"Альдар помнит благодарность"| n_aldarReturnsFavor
+n_workshopReady --&gt; n_workshopChoice
 n_aldarReturnsFavor --&gt; n_workshopChoice
 n_workshopChoice --&gt; |"Помочь Альдару с заготовкой"| n_helpAldar
 n_workshopChoice --&gt; |"Вернуться к своей работе"| n_meetTorna
 n_helpAldar --&gt; n_meetTorna
-n_meetTorna --&gt; |"Выдержать насмешку"| n_holdTongue
-n_meetTorna --&gt; |"Ответить Торне"| n_snapAtTorna
+n_meetTorna --&gt; |"aldarHelp == 1"| n_tornaTogether
+n_meetTorna --&gt; n_tornaChoice
+n_tornaTogether --&gt; n_tornaChoice
+n_tornaChoice --&gt; |"Выдержать насмешку"| n_holdTongue
+n_tornaChoice --&gt; |"Ответить Торне"| n_snapAtTorna
 n_holdTongue --&gt; n_tournament
 n_snapAtTorna --&gt; n_tournament
-n_tournament --&gt; |"Остановиться и выровнять заготовку"| n_tournamentSuccess
-n_tournament --&gt; |"Ударить, пока есть время"| n_tournamentReturn
+n_tournament --&gt; |"extraHour == 1"| n_tournamentSpare
+n_tournament --&gt; n_tournamentCalmCheck
+n_tournamentSpare --&gt; n_tournamentCalmCheck
+n_tournamentCalmCheck --&gt; |"tornaCalm == 1"| n_tournamentTip
+n_tournamentCalmCheck --&gt; n_tournamentChoice
+n_tournamentTip --&gt; n_tournamentChoice
+n_tournamentChoice --&gt; |"Остановиться и выровнять заготовку"| n_tournamentSuccess
+n_tournamentChoice --&gt; |"Ударить, пока есть время"| n_tournamentReturn
 n_tournamentReturn --&gt; n_workshop
 n_tournamentSuccess --&gt; n_afterTournament
 n_afterTournament --&gt; |"Вернуть находку"| n_returnFind
 n_afterTournament --&gt; |"Спрятать находку"| n_hideFind
 n_returnFind --&gt; n_offer
 n_hideFind --&gt; n_offer
-n_offer --&gt; |"Отказаться от сделки"| n_refuseOffer
-n_offer --&gt; |"Принять печать гильдии"| n_acceptOffer
+n_offer --&gt; |"foundReturned == 1"| n_offerWithWitness
+n_offer --&gt; n_offerChoice
+n_offerWithWitness --&gt; n_offerChoice
+n_offerChoice --&gt; |"Отказаться от сделки"| n_refuseOffer
+n_offerChoice --&gt; |"Принять печать гильдии"| n_acceptOffer
 n_refuseOffer --&gt; n_night
 n_acceptOffer --&gt; n_pact
 n_night --&gt; |"Разобрать свои ошибки за день"| n_reflect
@@ -173,8 +225,11 @@ n_catacombs --&gt; |"Сорвать ленты"| n_tearRibbons
 n_liftRibbons --&gt; n_furnace
 n_tearRibbons --&gt; n_councilReturn
 n_councilReturn --&gt; n_conclusion
-n_furnace --&gt; |"Приоткрыть нижнюю заслонку"| n_expose
-n_furnace --&gt; |"Открыть дверцу шире"| n_furnaceRetry
+n_furnace --&gt; |"breathing == 1"| n_furnaceBreath
+n_furnace --&gt; n_furnaceChoice
+n_furnaceBreath --&gt; n_furnaceChoice
+n_furnaceChoice --&gt; |"Приоткрыть нижнюю заслонку"| n_expose
+n_furnaceChoice --&gt; |"Открыть дверцу шире"| n_furnaceRetry
 n_furnaceRetry --&gt; |"Последовать совету Ансельма"| n_expose
 n_furnaceRetry --&gt; |"Остановить испытание"| n_conclusion
 n_expose --&gt; |"Предъявить свидетельства"| n_evidence

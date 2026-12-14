@@ -33,6 +33,17 @@ statue file=assets/sprites/statue.png name="Палач"
 [var]
 aldar = 0
 tournamentLost = 0
+admitted = 0
+trained = 0
+extraHour = 0
+herbalKit = 0
+breathing = 0
+cartHelp = 0
+tradeOpen = 0
+maraTruth = 0
+aldarHelp = 0
+tornaCalm = 0
+foundReturned = 0
 
 [scene]
 scene prologue
@@ -57,14 +68,24 @@ menu
 "Обвинить человека у Чаши" -> blame
 
 scene honest
+set admitted = 1
 kairen: "Я не удержал искру. Дайте мне отойти."
 goto well
 
 scene blame
 kairen: "Кто-то толкнул меня у Чаши!"
+"Староста задерживается на площади, чтобы расспросить свидетелей. Кайрен уходит без записи о случившемся."
 goto well
 
 scene well
+if admitted == 1 -> wellWitness
+goto wellChoice
+
+scene wellWitness
+"Кайрен сам доносит до старосты весть о погасшей Чаше. Староста записывает его показания и отпускает. Остальные ждут у колодца."
+goto wellChoice
+
+scene wellChoice
 show aldar
 "У колодца сверстники догоняют Кайрена. Альдар заслоняет ему дорогу от толпы и велит насмешникам разойтись."
 menu
@@ -90,12 +111,15 @@ menu
 "Уйти спать" -> herbs
 
 scene practice
+set trained = 1
 "К сотому удару железо под молотом больше не ведёт в сторону."
 menu
 "Остаться ещё на час" -> overtime
 "Закончить на сегодня" -> herbs
 
 scene overtime
+set extraHour = 1
+"К концу лишнего часа Кайрен выковывает запасную скобу и берёт её с собой."
 goto herbs
 
 scene herbs
@@ -107,12 +131,21 @@ menu
 "Отправиться в путь" -> road
 
 scene helpLira
+set herbalKit = 1
 "Лира даёт Кайрену настойку. Руки перестают дрожать после тяжёлой ночи."
 goto road
 
 scene road
 hide all
 bg marsh
+if herbalKit == 1 -> roadMedicine
+goto roadChoice
+
+scene roadMedicine
+"У дорожного камня Старец обжёг ладонь. Кайрен перевязывает её с помощью настойки Лиры. Старец проводит его к безопасному переходу через ручей."
+goto roadChoice
+
+scene roadChoice
 show stranger
 stranger: "Огонь дружит с тем, кто дышит."
 menu
@@ -120,6 +153,7 @@ menu
 "Идти дальше" -> ford
 
 scene lesson
+set breathing = 1
 stranger: "Выдохни перед ударом. Молот попадёт туда, куда ты смотришь."
 goto ford
 
@@ -132,10 +166,20 @@ menu
 "Пройти к лавке Веска" -> market
 
 scene cart
+set cartHelp = 1
 "Колесо высвобождается. Девочка указывает короткую дорогу к рынку."
 goto market
 
+scene marketWitness
+hide all
+"Девочка приводит владельца телеги. Он поручается за Кайрена перед Веском и отдаёт ему запасный ремень. Веск соглашается сначала осмотреть товар."
+goto marketTrade
+
 scene market
+if cartHelp == 1 -> marketWitness
+goto marketTrade
+
+scene marketTrade
 show vesk
 "Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне видна трещина."
 menu
@@ -143,9 +187,11 @@ menu
 "Скрыть изъян" -> falseTrade
 
 scene fairTrade
+set tradeOpen = 1
 goto bog
 
 scene falseTrade
+"Скоба ломается при проверке. Веск оставляет товар у себя и отказывается поручиться за Кайрена."
 goto bog
 
 scene bog
@@ -162,12 +208,26 @@ scene respect
 goto guild
 
 scene detour
-"Кочка уходит из-под ног. Кайрен возвращается к фонарю и ищет сухой обход, теряя остаток дня."
+"Кочка уходит из-под ног. Кайрен выбирается на берег."
+goto bogReturn
+
+scene bogReturn
+hide all
+bg marsh
+"Кайрен снова у болотного фонаря. Прежняя тропа ушла под воду, и до гильдии приходится идти сухим обходом."
 goto guild
 
 scene guild
 hide all
 bg hall
+if tradeOpen == 1 -> guildSponsor
+goto guildOutside
+
+scene guildSponsor
+"Веск заранее отправил записку о честной торговле. По ней Кайрена пропускают через ремесленный вход к Доске имён."
+goto guildMeeting
+
+scene guildOutside
 "За дверями гильдии видна Доска имён. За спиной слышатся шаги."
 goto guildMeeting
 
@@ -179,6 +239,7 @@ menu
 "Приукрасить историю" -> addColor
 
 scene tellTruth
+set maraTruth = 1
 kairen: "Огонь погас у меня в ладонях. Я до сих пор не понимаю почему."
 goto workshop
 
@@ -189,8 +250,23 @@ goto workshop
 scene workshop
 hide all
 bg forge
-show aldar
 if tournamentLost == 1 -> afterTournament
+if maraTruth == 1 -> guildReview
+goto workshopTraining
+
+scene guildReview
+show mara
+mara: "Твои слова о Чаше подтверждены. Вот свободное место у горна."
+hide all
+goto workshopTraining
+
+scene workshopTraining
+if trained == 1 -> workshopReady
+"Кайрен пропустил сто ударов. Прежде чем пустить его к заготовке, мастер велит отработать хват на холодном железе."
+goto workshopReady
+
+scene workshopReady
+show aldar
 aldar: "Не держи заготовку голой рукой. Поможешь заново зажать её?"
 if aldar == 1 -> aldarReturnsFavor
 goto workshopChoice
@@ -205,11 +281,21 @@ menu
 "Вернуться к своей работе" -> meetTorna
 
 scene helpAldar
+set aldarHelp = 1
 aldar: "Вот теперь держится. Спасибо."
 goto meetTorna
 
 scene meetTorna
 hide all
+if aldarHelp == 1 -> tornaTogether
+goto tornaChoice
+
+scene tornaTogether
+show aldar
+"Заготовка, которую они закрепили вдвоём, выдерживает проверку. Альдар остаётся у стола и поручается за работу Кайрена перед Торной."
+goto tornaChoice
+
+scene tornaChoice
 show torna
 torna: "Так это ты из Плесов? Чаша тебя не запомнила, зато весь цех уже знает."
 menu
@@ -217,6 +303,7 @@ menu
 "Ответить Торне" -> snapAtTorna
 
 scene holdTongue
+set tornaCalm = 1
 "Кайрен проверяет крепление молота и возвращается к работе."
 goto tournament
 
@@ -227,6 +314,24 @@ goto tournament
 scene tournament
 hide all
 bg forge
+if extraHour == 1 -> tournamentSpare
+goto tournamentCalmCheck
+
+scene tournamentSpare
+"Кайрен достаёт запасную скобу, выкованную после сотого удара, и заменяет крепление. Теперь можно поправить заготовку, пока не подан последний сигнал."
+goto tournamentCalmCheck
+
+scene tournamentCalmCheck
+if tornaCalm == 1 -> tournamentTip
+goto tournamentChoice
+
+scene tournamentTip
+show torna
+torna: "Ты не стал спорить у стола. Посмотри на край: выправляй его с середины."
+goto tournamentChoice
+
+scene tournamentChoice
+hide all
 "Заготовка ведёт в сторону. До сигнала судьи остался один удар."
 menu
 "Остановиться и выровнять заготовку" -> tournamentSuccess
@@ -250,14 +355,25 @@ menu
 "Спрятать находку" -> hideFind
 
 scene returnFind
+set foundReturned = 1
 goto offer
 
 scene hideFind
+"Вещь остаётся в сумке. Фарран велит Кайрену явиться в Совет через обычную очередь."
 goto offer
 
 scene offer
 hide all
 bg hall
+if foundReturned == 1 -> offerWithWitness
+goto offerChoice
+
+scene offerWithWitness
+show farran
+"Фарран приводит владельца застёжки. Тот подтверждает, что Кайрен вернул вещь. Стражник передаёт свидетельство писарю и провожает юношу к Маре."
+goto offerChoice
+
+scene offerChoice
 show mara
 mara: "Работу запишут на меня. Зато я проведу тебя туда, куда одиночке вход закрыт."
 menu
@@ -395,6 +511,14 @@ goto conclusion
 
 scene furnace
 bg forge
+if breathing == 1 -> furnaceBreath
+goto furnaceChoice
+
+scene furnaceBreath
+"Кайрен вспоминает урок Старца и задерживает руку на выдохе. Сквозняк сбивает пламя в сторону нижнего отверстия. Он успевает заметить направление тяги."
+goto furnaceChoice
+
+scene furnaceChoice
 "Пламя тянется к дверце, а заслонка едва двигается."
 menu
 "Приоткрыть нижнюю заслонку" -> expose
