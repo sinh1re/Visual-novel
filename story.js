@@ -9,44 +9,59 @@ engine.optimized=false
 transition=fade
 
 [bg]
-marsh file=assets/backgrounds/marsh.png
-ash file=assets/backgrounds/ash-plains.png
-forge file=assets/backgrounds/catacombs.png
-hall file=assets/backgrounds/council-hall.png
+marsh file=assets/backgrounds/marsh/main.png
+ash file=assets/backgrounds/ash-plains/main.png
+forge file=assets/backgrounds/catacombs/main.png
+hall file=assets/backgrounds/council-hall/main.png
 
-village file=assets/backgrounds/village.png
-villageAlt file=assets/backgrounds/village-alternate.png
-smithy file=assets/backgrounds/smithy.png
-smithyAlt file=assets/backgrounds/smithy-alternate.png
-market file=assets/backgrounds/market.png
-marketAlt file=assets/backgrounds/market-alternate.png
-guildhouse file=assets/backgrounds/guildhouse.png
-guildhouseAlt file=assets/backgrounds/guildhouse-alternate.png
+village file=assets/backgrounds/village/main.png
+villageAlt file=assets/backgrounds/village/alternate.png
+smithy file=assets/backgrounds/smithy/main.png
+smithyAlt file=assets/backgrounds/smithy/alternate.png
+market file=assets/backgrounds/market/main.png
+marketAlt file=assets/backgrounds/market/alternate.png
+guildhouse file=assets/backgrounds/guildhouse/main.png
+guildhouseAlt file=assets/backgrounds/guildhouse/alternate.png
+
+marshAlt file=assets/backgrounds/marsh/alternate.png
+
+ashAlt file=assets/backgrounds/ash-plains/alternate.png
+
+forgeAlt file=assets/backgrounds/catacombs/alternate.png
+
+hallAlt file=assets/backgrounds/council-hall/alternate.png
 
 [char]
-kairen file=assets/portraits/Picture17.png name="Кайрен"
-kairen emotion=speaking file=assets/portraits/kairen-speaking.png
-kairen emotion=thinking file=assets/portraits/kairen-thinking.png
-kairen emotion=smile file=assets/portraits/kairen-smile.png
-gart file=assets/portraits/Picture9.png name="Гарт"
-gart emotion=speaking file=assets/portraits/gart-speaking.png
-lira file=assets/portraits/Picture15.png name="Лира"
-lira emotion=speaking file=assets/portraits/lira-speaking.png
-lira emotion=relaxed file=assets/portraits/lira-relaxed.png
-stranger file=assets/sprites/stranger.png name="Старец"
-mist file=assets/sprites/mist.png name="Туманница"
+kairen file=assets/sprites/kairen/neutral.png name="Кайрен"
+kairen emotion=speaking file=assets/sprites/kairen/speaking.png
+kairen emotion=thinking file=assets/sprites/kairen/thinking.png
+kairen emotion=smile file=assets/sprites/kairen/smile.png
+gart file=assets/sprites/gart/neutral.png name="Гарт"
+gart emotion=speaking file=assets/sprites/gart/speaking.png
+lira file=assets/sprites/lira/neutral.png name="Лира"
+lira emotion=speaking file=assets/sprites/lira/speaking.png
+lira emotion=relaxed file=assets/sprites/lira/relaxed.png
+stranger file=assets/sprites/stranger/neutral.png name="Старец"
+stranger emotion=speaking file=assets/sprites/stranger/speaking.png
+mist file=assets/sprites/mist/neutral.png name="Туманница"
 
-aldar file=assets/sprites/aldar.png name="Альдар"
-vesk file=assets/portraits/Picture12.png name="Веск"
-vesk emotion=speaking file=assets/portraits/vesk-speaking.png
-mara file=assets/sprites/mara.png name="Святая Мара"
-torna file=assets/sprites/torna.png name="Торна"
-farran file=assets/portraits/Picture16.png name="Фарран"
-farran emotion=speaking file=assets/portraits/farran-speaking.png
-farran emotion=relaxed file=assets/portraits/farran-relaxed.png
-anselm file=assets/sprites/anselm.png name="Брат Ансельм"
-vulture file=assets/sprites/vulture.png name="Стервятник"
-statue file=assets/sprites/statue.png name="Палач"
+aldar file=assets/sprites/aldar/neutral.png name="Альдар"
+aldar emotion=speaking file=assets/sprites/aldar/speaking.png
+vesk file=assets/sprites/vesk/neutral.png name="Веск"
+vesk emotion=speaking file=assets/sprites/vesk/speaking.png
+mara file=assets/sprites/mara/neutral.png name="Святая Мара"
+mara emotion=speaking file=assets/sprites/mara/speaking.png
+torna file=assets/sprites/torna/neutral.png name="Торна"
+torna emotion=speaking file=assets/sprites/torna/speaking.png
+farran file=assets/sprites/farran/neutral.png name="Фарран"
+farran emotion=speaking file=assets/sprites/farran/speaking.png
+farran emotion=relaxed file=assets/sprites/farran/relaxed.png
+anselm file=assets/sprites/anselm/neutral.png name="Брат Ансельм"
+anselm emotion=speaking file=assets/sprites/anselm/speaking.png
+vulture file=assets/sprites/vulture/neutral.png name="Стервятник"
+vulture emotion=alternate file=assets/sprites/vulture/alternate.png
+statue file=assets/sprites/statue/neutral.png name="Палач"
+statue emotion=alternate file=assets/sprites/statue/alternate.png
 
 [var]
 aldar = 0
