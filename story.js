@@ -14,18 +14,36 @@ ash file=assets/backgrounds/ash-plains.png
 forge file=assets/backgrounds/catacombs.png
 hall file=assets/backgrounds/council-hall.png
 
+village file=assets/backgrounds/village.png
+villageAlt file=assets/backgrounds/village-alternate.png
+smithy file=assets/backgrounds/smithy.png
+smithyAlt file=assets/backgrounds/smithy-alternate.png
+market file=assets/backgrounds/market.png
+marketAlt file=assets/backgrounds/market-alternate.png
+guildhouse file=assets/backgrounds/guildhouse.png
+guildhouseAlt file=assets/backgrounds/guildhouse-alternate.png
+
 [char]
 kairen file=assets/portraits/Picture17.png name="Кайрен"
+kairen emotion=speaking file=assets/portraits/kairen-speaking.png
+kairen emotion=thinking file=assets/portraits/kairen-thinking.png
+kairen emotion=smile file=assets/portraits/kairen-smile.png
 gart file=assets/portraits/Picture9.png name="Гарт"
+gart emotion=speaking file=assets/portraits/gart-speaking.png
 lira file=assets/portraits/Picture15.png name="Лира"
+lira emotion=speaking file=assets/portraits/lira-speaking.png
+lira emotion=relaxed file=assets/portraits/lira-relaxed.png
 stranger file=assets/sprites/stranger.png name="Старец"
 mist file=assets/sprites/mist.png name="Туманница"
 
 aldar file=assets/sprites/aldar.png name="Альдар"
 vesk file=assets/portraits/Picture12.png name="Веск"
+vesk emotion=speaking file=assets/portraits/vesk-speaking.png
 mara file=assets/sprites/mara.png name="Святая Мара"
 torna file=assets/sprites/torna.png name="Торна"
 farran file=assets/portraits/Picture16.png name="Фарран"
+farran emotion=speaking file=assets/portraits/farran-speaking.png
+farran emotion=relaxed file=assets/portraits/farran-relaxed.png
 anselm file=assets/sprites/anselm.png name="Брат Ансельм"
 vulture file=assets/sprites/vulture.png name="Стервятник"
 statue file=assets/sprites/statue.png name="Палач"
@@ -47,7 +65,7 @@ foundReturned = 0
 
 [scene]
 scene prologue
-bg forge
+bg village
 "В деревне Плесы огонь берут из общей Чаши. Сегодня Кайрену предстоит принять из неё первую искру."
 show gart
 "Гарт провожает сына до площади и молча кивает ему у Чаши."
@@ -61,7 +79,7 @@ goto trial
 
 scene trial
 hide all
-bg hall
+bg villageAlt
 "Кайрен тянет ладони к Чаше. Последняя искра касается старого ожога и гаснет. Толпа затихает."
 menu
 "Признать неудачу" -> honest
@@ -103,7 +121,7 @@ goto forgeNight
 
 scene forgeNight
 hide all
-bg forge
+bg smithy
 show gart
 gart: "Сто ударов. Считай каждый."
 menu
@@ -123,6 +141,7 @@ set extraHour = 1
 goto herbs
 
 scene herbs
+bg village
 hide all
 show lira
 lira: "Мне нужны травы для настойки. Поможешь?"
@@ -159,7 +178,7 @@ goto ford
 
 scene ford
 hide all
-bg hall
+bg market
 "У ворот Каменного Брода девочка пытается вытащить колесо телеги из колеи."
 menu
 "Помочь с телегой" -> cart
@@ -180,6 +199,7 @@ if cartHelp == 1 -> marketWitness
 goto marketTrade
 
 scene marketTrade
+bg marketAlt
 show vesk
 "Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне видна трещина."
 menu
@@ -219,7 +239,7 @@ goto guild
 
 scene guild
 hide all
-bg hall
+bg guildhouse
 if tradeOpen == 1 -> guildSponsor
 goto guildOutside
 
@@ -232,6 +252,7 @@ scene guildOutside
 goto guildMeeting
 
 scene guildMeeting
+bg guildhouseAlt
 show mara
 mara: "Мне сказали, что на твоём Испытании погасла Чаша. Расскажи, как это было."
 menu
@@ -249,7 +270,7 @@ goto workshop
 
 scene workshop
 hide all
-bg forge
+bg guildhouse
 if tournamentLost == 1 -> afterTournament
 if maraTruth == 1 -> guildReview
 goto workshopTraining
@@ -313,7 +334,7 @@ goto tournament
 
 scene tournament
 hide all
-bg forge
+bg guildhouseAlt
 if extraHour == 1 -> tournamentSpare
 goto tournamentCalmCheck
 
@@ -388,7 +409,7 @@ goto pact
 
 scene night
 hide all
-bg forge
+bg smithyAlt
 "Накануне Совета в кузнице холодно. Кайрен смотрит на оберег Лиры и вспоминает свои первые удары."
 menu
 "Разобрать свои ошибки за день" -> reflect
@@ -447,7 +468,7 @@ goto endingQuiet
 
 scene guard
 hide all
-bg forge
+bg guildhouseAlt
 show farran
 farran: "Стража берёт с ремесленников больше, чем положено. Ты это видел?"
 menu
@@ -495,7 +516,7 @@ menu
 
 scene liftRibbons
 hide all
-"Фигура оседает в пыль, и путь к Печи открывается."
+"Каменный Палач отступает в нишу и открывает путь к Печи."
 goto furnace
 
 scene tearRibbons
@@ -579,14 +600,14 @@ goto credits
 
 scene endingCraft
 hide all
-bg forge
+bg smithy
 "Мастер"
 "Фарран приводит Кайрена к мастерам. Его принимают за работу, которую он показал в цехе."
 goto credits
 
 scene endingQuiet
 hide all
-bg forge
+bg smithyAlt
 "Тихий огонь"
 "Кайрен возвращается в Плесы и поднимает кузницу Гарта. Огонь остаётся в кругу семьи."
 goto credits
