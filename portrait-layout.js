@@ -235,18 +235,15 @@
 
     const stageRect = stage.getBoundingClientRect();
     const barRect = topbar.getBoundingClientRect();
-    const controls = choices.classList.contains("hidden") ? dialog : choices;
-    const controlsRect = controls.getBoundingClientRect();
-    // Reserve the same space for narration and the three-button menu.
-    const floor = stageRect.height - Math.min(stageRect.height * 0.46, stageRect.height <= 550 ? 168 : Math.min(280, Math.max(204, stageRect.width * 0.52)));
-    const bottom = Math.min(floor, controlsRect.height ? controlsRect.top - stageRect.top : stageRect.height);
+    // Keep feet behind the dialogue and choices without moving between lines.
+    const bottom = stageRect.height * .966;
     const top = Math.max(0, barRect.bottom - stageRect.top);
     const available = Math.max(0, bottom - top);
     const cast = getCast();
     const place = background.src.split("/").pop().split(".")[0];
     layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place)) || "day";
 
-    const portraitHeight = Math.min(available - 6, stageRect.width * 1.24);
+    const portraitHeight = Math.min(available - 10, stageRect.height * .84, stageRect.width * 1.82);
     const margin = Math.min(4, stageRect.width * 0.01);
 
     slots.forEach(({ slot, image }, index) => {
