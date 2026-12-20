@@ -9,7 +9,7 @@
   const text = document.getElementById("textBox");
   const topbar = stage.querySelector(".topbar");
   const hero = "kairen";
-  const monsters = new Set(["tumannitsa", "palach", "vulture"]);
+
   let frame = 0;
   let definitions;
 
@@ -18,7 +18,7 @@
   const layer = document.createElement("div");
   layer.className = "portrait-layer";
   layer.setAttribute("aria-hidden", "true");
-  const slots = [0, 1].map(() => {
+  const slots = [0].map(() => {
     const slot = document.createElement("div");
     const image = document.createElement("img");
     slot.className = "portrait-slot";
@@ -140,6 +140,31 @@
     E4: "defeated defeated/council_chairman:s defeated/gart:q"
   };
   const poses = {n:"neutral",q:"thoughtful",e:"embarrassed",a:"angry",t:"talking",h:"happy",l:"laughing",p:"proud",m:"amused",s:"serious",i:"irritated",u:"surprised",r:"relaxed",d:"sad",b:"alert"};
+  // Narration has no speaker field. These beats follow the other actor.
+  // Numbers after the dot are one-based line numbers within the scene.
+  const partnerBeats = new Set(`
+    s1.2 s1.4 s2.1 s3.1 s3.2 s3.3 s4.1 s4.2 x4_0.1 s5.1 s6.1 s6.2
+    s7.1 s7.2 x7_0.1 s8.1 x8_1.1 s9.1 s9.2 s10.1 s14.1 s17.1 x17_0.1
+    s20.1 s20.2 s21.1 x21_0.1 x21_1.1 s23.1 s23.2 x23_0.1 s24.1 s24.2
+    s25.1 x25_0.1 s26.1 s26.2 s27.1 x27_1.1 s28.1 s28.2 x28_0.1 s29.1
+    x29_0.1 s30.1 s31.1 s31.2 s32.1 s32.2 x32_0.1 x32_1.1 s33.1 s33.3
+    s34.1 s35.2 x35_1.2 s36.1 x36_0.1 s37.1 s38.1 s39.1 x39_0.1 x39_1.1
+    s40.2 x40_1.1 s41.2 s42.2 x42_0.1 s44.1 x44_0.1 x44_2.1 x44_3.1
+    s45.2 s46.1 s47.1 s47.2 s47.3 x47_0.2 x47_1.2 s48.2 s49.1 s51.1
+    s51.2 s52.1 s53.2 x53_0.1 s54.1 x54_0.1 s55.1 s55.2 x55_0.1 s56.1
+    s56.2 x56_0.1 x56_1.1 s57.1 s57.2 x57_0.1 s58.2 s59.1 x62_1.1 s63.1
+    s64.1 x65_1.1 x66_0.1 s67.1 s68.1 x68_0.1 s69.1 x69_0.1 s70.2 s71.2
+    E1.3 E2.3 E4.2
+  `.trim().split(/\s+/));
+  const overrides = {
+    "s8.1":"village_elder:talking", "s14.1":"caravan_driver:talking", "s23.1":"strannik:neutral", "s23.2":"strannik:talking",
+    "s32.2":"mara:speak", "x32_1.1":"mara:seal", "x35_1.2":"farran:amused",
+    "x44_2.1":"farran:orders", "x44_3.1":"anselm:book",
+    "x66_0.1":"council_chairman:serious", "x68_0.1":"council_chairman:neutral",
+    "x47_1.2":"ash_thorn_resident:talking", "E2.3":"little_girl:laughing", "E2.4":"kairen:laughing", "s47.2":"little_girl:thoughtful", "x47_1.1":"kairen:walk",
+    "s15R":"kairen:thoughtful", "s33R":"torna:talking",
+    "s47R":"ash_thorn_resident:talking", "s57R":"anselm:talking"
+  };
   let cues;
   function buildCues() {
     cues = new Map();
@@ -147,6 +172,11 @@
     for (const scene of window.STORY.scenes) {
       const match = /^(?:s|x)(\d+)(?:_(\d+))?$/.exec(scene.id);
       const key = match ? match[1] : scene.id;
+      if (overrides[scene.id]) {
+        const [id,pose] = overrides[scene.id].split(":");
+        for (const a of scene.actions) if (a.type==="text") cues.set(a.text.trim(),[{id,pose}]);
+        continue;
+      }
       if (!direction[key]) continue;
       const [beats, results] = direction[key].split(" | ");
       if (!scene.id.startsWith("x")) actors[key] = scene.actions.find(a=>a.charId)?.charId;
@@ -159,7 +189,13 @@
           const pose = id==="vesk" && code==="q" ? "neutral" : id==="palach" && code==="b" ? "active" : poses[code] || code;
           return {id,pose};
         });
-        cues.set(a.text.trim(),cast);
+        const beat = scene.id + "." + (i+1);
+        let member = partnerBeats.has(beat) && cast[1] ? cast[1] : cast[0];
+        if (overrides[beat]) {
+          const [id,pose] = overrides[beat].split(":");
+          member = {id,pose};
+        }
+        cues.set(a.text.trim(),[member]);
       });
     }
   }
@@ -175,14 +211,13 @@
 
   function currentCast() {
     if (!cues) buildCues();
-    const cue = cues.get(text.textContent.trim());
-    if (choices.classList.contains("hidden") && cue) return cue;
-    const current = original.dataset.charId;
-    if (!current || !definitions[current]) return [];
-    const src = Object.keys(bounds).find(path => original.src.endsWith(path));
-    const actor = {id: current, src, pose: "neutral"};
-    if (current === hero || monsters.has(current)) return [actor];
-    return [{id: hero, pose:"thoughtful"}, actor];
+    if (!choices.classList.contains("hidden")) return [{id:hero,pose:"thoughtful"}];
+    const speaker = !name.classList.contains("hidden") && name.textContent.trim();
+    if (speaker) {
+      const id = Object.keys(definitions).find(k=>definitions[k].name===speaker);
+      if (id) return [{id,pose:"talking"}];
+    }
+    return cues.get(text.textContent.trim()) || [];
   }
 
   const background = document.getElementById("bgLayer");
@@ -210,8 +245,8 @@
     const cast = getCast();
     const place = background.src.split("/").pop().split(".")[0];
     layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place)) || "day";
-    const solo = cast.length === 1;
-    const portraitHeight = Math.min(available - 6, stageRect.width * (solo ? 1.24 : 1.02));
+
+    const portraitHeight = Math.min(available - 6, stageRect.width * 1.24);
     const margin = Math.min(4, stageRect.width * 0.01);
 
     slots.forEach(({ slot, image }, index) => {
@@ -230,9 +265,7 @@
       const bodyHeight = feet - head;
       const bodyWidth = right - left;
 
-      const slotWidth = (solo ? stageRect.width : stageRect.width / 2) - margin * 2;
-      const slotLeft = !solo && member.id !== hero ? stageRect.width / 2 + margin : margin;
-
+      const slotWidth = stageRect.width - margin * 2;
       const ratio = member.id === "little_girl" ? 0.64 : 1;
       image.style.clipPath = sheet
         ? `inset(0 ${100*(1-sheet[8]/width)}% 0 ${100*sheet[7]/width}%)` : "";
@@ -248,10 +281,7 @@
 
       slot.style.setProperty("--shadow-width", Math.min(slotWidth, bodyWidth * scale * 1.08) + "px");
       slot.style.setProperty("--shadow-height", Math.max(9, visibleHeight * .05) + "px");
-      // Leave the warning stone visible beside the hero.
-      const offset = solo && place === "marsh_sign" && member.id === hero
-        ? Math.min(stageRect.width * .255, (slotWidth - bodyWidth * scale) / 2 - 3) : 0;
-      slot.style.left = `${slotLeft + offset}px`;
+      slot.style.left = `${margin}px`;
       slot.style.width = `${slotWidth}px`;
       slot.style.top = `${bottom - visibleHeight}px`;
       slot.style.height = `${visibleHeight}px`;
