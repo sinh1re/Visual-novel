@@ -63,6 +63,7 @@
     "orders": ["council", 1254, 1254, 823, 120, 1232, 1136, 822, 1254]};
   // Commas step through successive reactions within a single outcome.
   const direction = {
+    prologue: "n n n n n n n q palms walk",
     1: "n n/lira:pendant palms defeated/u defeated/lira:a | t/gart:q a/i walk",
     2: "n/t q/lira:q | t/m n/lira:h",
     3: "a/a e/t q/village_elder:s | t/h t/village_elder:t",
@@ -182,6 +183,7 @@
       if (!scene.id.startsWith("x")) actors[key] = scene.actions.find(a=>a.charId)?.charId;
       const shots = match?.[2] == null ? beats.split(" ") : results.split(" ")[Number(match[2])].split(",");
       scene.actions.filter(a=>a.type==="text").forEach((a,i)=>{
+        if (scene.id === "prologue" && i < 7) return;
         const shot = shots[Math.min(i,shots.length-1)];
         if (!shot) return;
         const cast = shot.split("/").map((token,j)=>{

@@ -1,0 +1,34 @@
+.fire-menu,.fire-menu * {box-sizing:border-box}
+.fire-menu {
+ position:absolute;inset:0;z-index:90;overflow:hidden;text-align:center;
+ color:#ffedc5;background:linear-gradient(180deg,#100b0bd9,#21100b33 44%,#170b06ad 65%,#0d090afc 94%),url("assets/backgrounds/prayer_furnace.webp") center 48%/cover;
+ font-family:Georgia,serif;
+}
+.fire-menu[hidden],.fire-menu [hidden]{display:none!important}
+.fire-brand{position:absolute;top:8%;width:100%;text-shadow:0 3px 14px #110701}
+.ornament{display:flex;align-items:center;justify-content:center;gap:3cqw;color:#ffca76}
+.ornament:before,.ornament:after{content:"";width:19%;height:1px;background:linear-gradient(90deg,transparent,#dfa85b)}
+.ornament:after{transform:rotate(180deg)}
+.ornament svg{width:7cqw;filter:drop-shadow(0 0 10px #ff940a88)}
+.fire-brand h1{font:normal min(13.3cqw,8cqh)/.98 Georgia,serif;text-transform:uppercase;letter-spacing:.015em;margin:3cqh 0 0}
+.fire-brand span{color:#ffd187;font-size:1.13em;letter-spacing:.09em;padding-left:.09em}
+.fire-actions{position:absolute;bottom:10%;width:76%;left:12%;display:grid;gap:1.5cqh}
+.fire-menu button{cursor:pointer;min-height:8cqh;padding:.5em;border-radius:6px;border:1px solid #dcb06a91;background:#1a110ded;color:#ffe9bf;font:normal min(5.2cqw,3.4cqh) Georgia,serif}
+.fire-menu button.begin{color:#321b0d;background:linear-gradient(#ffdf9f,#e2a858);box-shadow:inset 0 0 0 3px #f4c278,inset 0 0 0 4px #a76b37,0 6px 26px #120901aa;font-weight:bold}
+.fire-menu button:hover,.fire-menu button:focus-visible{filter:brightness(1.16);outline:2px solid #ffd391;outline-offset:2px}
+.fire-menu footer{position:absolute;bottom:4%;width:100%;font:500 2.8cqw system-ui;text-transform:uppercase;letter-spacing:.14em;color:#dec6a5}
+.fire-notes{padding:4cqw;background:#1c120df7;border:1px solid #bb8b50;border-radius:10px;font: min(3.9cqw,2.4cqh)/1.4 system-ui;max-height:62cqh;overflow:auto}
+.fire-notes h2{margin:0;font:normal 6cqw Georgia,serif}
+.fire-notes button{width:100%}
+.fire-home{color:#ffda99}
+@media(prefers-reduced-motion:no-preference){
+ .embers i{position:absolute;bottom:34%;background:#ffcb6e;width:2px;height:3px;box-shadow:0 0 5px #ff7810;animation:fire-rise 6s linear infinite}
+ @keyframes fire-rise{0%,100%{opacity:0}30%{opacity:.9}100%{transform:translate(5cqw,-47cqh)}}
+}
+.opening-heading {display:none}
+#novelWindow[data-dawn=night] #bgLayer {filter:brightness(.46) saturate(.72) hue-rotate(155deg)}
+#novelWindow[data-dawn=early] #bgLayer {filter:brightness(.74) sepia(.18)}
+#novelWindow[data-dawn=night] .opening-heading {
+ display:block;position:absolute;top:15%;width:100%;text-align:center;z-index:4;
+ color:#ffe5af;text-shadow:0 2px 6px #000;font:5.7cqw Georgia,serif;pointer-events:none;
+}
