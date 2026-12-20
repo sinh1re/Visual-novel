@@ -93,3 +93,18 @@
 .portrait-layer[data-light="shade"] { --light: saturate(.86) hue-rotate(-4deg) brightness(.96); }
 .portrait-layer[data-light="fire"] { --light: sepia(.17) saturate(1.13) brightness(1.04); }
 .portrait-layer[data-light="dim"] { --light: brightness(.87) saturate(.83); }
+.portrait-slot[data-close="true"] {
+  overflow:hidden;
+  mask-image:linear-gradient(black 88%,transparent);
+}
+.portrait-slot[data-close="true"]::before { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .portrait-slot img { animation: idle-breath 5.2s ease-in-out infinite; transform-origin:50% 94%; }
+  .portrait-slot:nth-child(2) img { animation-delay:-2.1s; }
+  .portrait-slot[data-character="palach"] img { animation:none; }
+  .portrait-slot[data-character="tumannitsa"] img { animation: mist-drift 5s ease-in-out infinite; }
+  @keyframes idle-breath { 50% { transform:scaleY(1.006); } }
+  @keyframes mist-drift { 50% { transform:translateY(-1.6%); } }
+}
+/* Turn Kairen toward his companion in two-person shots. */
+.portrait-slot[data-character="kairen"][data-pose="thoughtful"]:has(+ .portrait-slot:not([hidden])) { scale:-1 1; }
