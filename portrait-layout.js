@@ -59,7 +59,7 @@
     "pendant": ["family", 1254, 1254, 452, 31, 848, 1233, 440, 848],
     "sticks": ["family", 1254, 1254, 910, 334, 1218, 1227, 848, 1254],
     "book": ["council", 1254, 1254, 17, 123, 414, 1137, 0, 416],
-    "seal": ["council", 1254, 1254, 418, 124, 806, 1134, 416, 822],
+    "seal": ["maraSeal", 1024, 1536, 208, 13, 818, 1519, 0, 1024],
     "orders": ["council", 1254, 1254, 823, 120, 1232, 1136, 822, 1254]};
   // Commas step through successive reactions within a single outcome.
   const direction = {
