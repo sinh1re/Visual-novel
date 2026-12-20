@@ -72,8 +72,7 @@
 
 /* Keep the foreground in focus and anchor feet to the floor. */
 .release-portraits #bgLayer {
-  filter: blur(.14cqw) brightness(.93) saturate(.94);
-  scale: 1.008;
+  filter: brightness(.96) saturate(.97);
 }
 .portrait-slot { overflow: visible; }
 .portrait-slot::before {
@@ -88,7 +87,7 @@
 }
 .portrait-slot[data-character="tumannitsa"]::before { opacity:.22; }
 .portrait-slot img {
-  filter: var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
+  filter: url("#portrait-detail") var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
 }
 .portrait-layer[data-light="shade"] { --light: saturate(.86) hue-rotate(-4deg) brightness(.96); }
 .portrait-layer[data-light="fire"] { --light: sepia(.17) saturate(1.13) brightness(1.04); }
@@ -99,11 +98,8 @@
 }
 .portrait-slot[data-close="true"]::before { display:none; }
 @media (prefers-reduced-motion:no-preference) {
-  .portrait-slot img { animation: idle-breath 5.2s ease-in-out infinite; transform-origin:50% 94%; }
-  .portrait-slot:nth-child(2) img { animation-delay:-2.1s; }
-  .portrait-slot[data-character="palach"] img { animation:none; }
+  .portrait-slot img { image-rendering: auto; }
   .portrait-slot[data-character="tumannitsa"] img { animation: mist-drift 5s ease-in-out infinite; }
-  @keyframes idle-breath { 50% { transform:scaleY(1.006); } }
   @keyframes mist-drift { 50% { transform:translateY(-1.6%); } }
 }
 /* Turn Kairen toward his companion in two-person shots. */

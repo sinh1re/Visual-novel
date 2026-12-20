@@ -233,6 +233,7 @@
     definitions = getDefinitions();
     if (!definitions) return;
 
+    const snap = n => Math.round(n * devicePixelRatio) / devicePixelRatio;
     const stageRect = stage.getBoundingClientRect();
     const barRect = topbar.getBoundingClientRect();
     // Keep feet behind the dialogue and choices without moving between lines.
@@ -278,14 +279,14 @@
 
       slot.style.setProperty("--shadow-width", Math.min(slotWidth, bodyWidth * scale * 1.08) + "px");
       slot.style.setProperty("--shadow-height", Math.max(9, visibleHeight * .05) + "px");
-      slot.style.left = `${margin}px`;
-      slot.style.width = `${slotWidth}px`;
-      slot.style.top = `${bottom - visibleHeight}px`;
-      slot.style.height = `${visibleHeight}px`;
-      image.style.width = `${width * scale}px`;
-      image.style.height = `${height * scale}px`;
-      image.style.left = `${imageLeft}px`;
-      image.style.top = `${2 - head * scale}px`;
+      slot.style.left = `${snap(margin)}px`;
+      slot.style.width = `${snap(slotWidth)}px`;
+      slot.style.top = `${snap(bottom - visibleHeight)}px`;
+      slot.style.height = `${snap(visibleHeight)}px`;
+      image.style.width = `${snap(width * scale)}px`;
+      image.style.height = `${snap(height * scale)}px`;
+      image.style.left = `${snap(imageLeft)}px`;
+      image.style.top = `${snap(2 - head * scale)}px`;
       slot.dataset.character = member.id;
       slot.dataset.pose = member.pose;
       slot.style.scale = member.pose === "speak" ? "-1 1" : "";

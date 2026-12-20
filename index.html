@@ -11,6 +11,13 @@
   <link rel="stylesheet" href="portrait-layout.css">
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="portrait-detail" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" preserveAlpha="true"/>
+      </filter>
+    </defs>
+  </svg>
 
   <div id="unsupportedBrowser" role="alert" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;align-items:center;justify-content:center;padding:32px;background:#111;color:#fff;font:20px/1.5 Arial,sans-serif;text-align:center;">
     Internet Explorer не поддерживается. Откройте проект в актуальном Microsoft Edge, Chrome или Firefox.
