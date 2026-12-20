@@ -69,3 +69,27 @@
   #choices .choiceBtn { min-height:32px; padding:.3em .5em; }
   #choices .choicePanel, #dialog { padding:.48em; }
 }
+
+/* Keep the foreground in focus and anchor feet to the floor. */
+.release-portraits #bgLayer {
+  filter: blur(.14cqw) brightness(.93) saturate(.94);
+  scale: 1.008;
+}
+.portrait-slot { overflow: visible; }
+.portrait-slot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translate(-50%, 32%);
+  width: var(--shadow-width);
+  height: var(--shadow-height);
+  background: radial-gradient(ellipse closest-side, #170e09a8, #190f0a70 49%, transparent);
+}
+.portrait-slot[data-character="tumannitsa"]::before { opacity:.22; }
+.portrait-slot img {
+  filter: var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
+}
+.portrait-layer[data-light="shade"] { --light: saturate(.86) hue-rotate(-4deg) brightness(.96); }
+.portrait-layer[data-light="fire"] { --light: sepia(.17) saturate(1.13) brightness(1.04); }
+.portrait-layer[data-light="dim"] { --light: brightness(.87) saturate(.83); }

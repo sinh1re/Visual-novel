@@ -51,6 +51,14 @@
     return [{id: hero, pose: choices.classList.contains("hidden") ? "neutral" : "thoughtful"}, actor];
   }
 
+  const background = document.getElementById("bgLayer");
+  const lighting = {
+    fire: ["gart_smithy", "prayer_furnace", "ash_hearth", "torna_workshop", "ancient_hall"],
+    shade: ["misty_marsh", "ash_village", "ash_mountain_path", "forest_crossroads", "river_bank"],
+    dim: ["catacombs_entrance", "side_catacombs", "ribbon_hall", "ash_storage"]
+  };
+  new MutationObserver(schedule).observe(background, {attributes:true, attributeFilter:["src"]});
+
   function render() {
     frame = 0;
     definitions = getDefinitions();
@@ -66,7 +74,10 @@
     const top = Math.max(0, barRect.bottom - stageRect.top);
     const available = Math.max(0, bottom - top);
     const cast = getCast();
-    const portraitHeight = Math.min(available - 4, stageRect.width * 0.79);
+    const place = background.src.split("/").pop().split(".")[0];
+    layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place)) || "day";
+    const solo = cast.length === 1;
+    const portraitHeight = Math.min(available - 6, stageRect.width * (solo ? 1.24 : 1.02));
     const margin = Math.min(4, stageRect.width * 0.01);
 
     slots.forEach(({ slot, image }, index) => {
@@ -78,11 +89,11 @@
         return;
       }
 
-      const monster = monsters.has(member.id);
+
       const [width, height, left, head, right, feet, headCenter] = dims;
       const bodyHeight = feet - head;
       const bodyWidth = right - left;
-      const solo = cast.length === 1;
+
       const slotWidth = (solo ? stageRect.width : stageRect.width / 2) - margin * 2;
       const slotLeft = !solo && member.id !== hero ? stageRect.width / 2 + margin : margin;
 
@@ -92,6 +103,8 @@
       const anchor = (left + right) / 2;
       const imageLeft = slotWidth / 2 - anchor * scale;
 
+      slot.style.setProperty("--shadow-width", Math.min(slotWidth, bodyWidth * scale * 1.08) + "px");
+      slot.style.setProperty("--shadow-height", Math.max(9, visibleHeight * .05) + "px");
       slot.style.left = `${slotLeft}px`;
       slot.style.width = `${slotWidth}px`;
       slot.style.top = `${bottom - visibleHeight}px`;
