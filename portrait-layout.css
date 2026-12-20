@@ -1,0 +1,27 @@
+.release-portraits #charFrame {
+  opacity: 0 !important;
+}
+
+.portrait-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.portrait-slot {
+  position: absolute;
+  overflow: hidden;
+}
+
+.portrait-slot[hidden] {
+  display: none;
+}
+
+.portrait-slot img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+}

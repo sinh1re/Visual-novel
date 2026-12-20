@@ -1,251 +1,83 @@
-<!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Искатель огня — граф сюжета</title>
-<style>body{background:#1b1721;color:#f8eedb;font:16px system-ui;margin:1.5rem}a{color:#ffd27f}.mermaid{overflow:auto;background:#292333;padding:1rem}.mermaid img{object-fit:cover;border-radius:.3rem}.mermaid svg{max-width:none!important}</style>
-<h1>Искатель огня — граф сюжета</h1>
-<p>Стрелки показывают переходы и варианты выбора. Золотом отмечены концовки.</p>
-<p><a href="index.html">Открыть новеллу</a></p>
-<pre class="mermaid">flowchart LR
-n_prologue["&lt;img width='104' height='76' src='assets/backgrounds/village/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пролог&lt;/b&gt;"]
-n_trial["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен тянет ладони к Чаше. Последняя искра касается старого ожога&lt;/b&gt;"]
-n_honest["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я не удержал искру. Дайте мне отойти.&lt;/b&gt;"]
-n_blame["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кто-то толкнул меня у Чаши!&lt;/b&gt;"]
-n_well["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;admitted == 1&lt;/b&gt;"]
-n_wellWitness["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен сам доносит до старосты весть о погасшей Чаше. Староста зап&lt;/b&gt;"]
-n_wellChoice["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца сверстники догоняют Кайрена. Альдар заслоняет ему дорогу&lt;/b&gt;"]
-n_gratitude["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Спасибо. Я этого не забуду.&lt;/b&gt;"]
-n_dismiss["&lt;img width='104' height='76' src='assets/backgrounds/village/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Я мог справиться сам.&lt;/b&gt;"]
-n_forgeNight["&lt;img width='104' height='76' src='assets/backgrounds/smithy/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Сто ударов. Считай каждый.&lt;/b&gt;"]
-n_practice["&lt;img width='104' height='76' src='assets/backgrounds/smithy/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;К сотому удару железо под молотом больше не ведёт в сторону.&lt;/b&gt;"]
-n_overtime["&lt;img width='104' height='76' src='assets/backgrounds/smithy/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;К концу лишнего часа Кайрен выковывает запасную скобу и берёт её с&lt;/b&gt;"]
-n_herbs["&lt;img width='104' height='76' src='assets/backgrounds/village/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне нужны травы для настойки. Поможешь?&lt;/b&gt;"]
-n_helpLira["&lt;img width='104' height='76' src='assets/backgrounds/village/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Лира даёт Кайрену настойку. Руки перестают дрожать после тяжёлой н&lt;/b&gt;"]
-n_road["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;herbalKit == 1&lt;/b&gt;"]
-n_roadMedicine["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У дорожного камня Старец обжёг ладонь. Кайрен перевязывает её с по&lt;/b&gt;"]
-n_roadChoice["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь дружит с тем, кто дышит.&lt;/b&gt;"]
-n_lesson["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Выдохни перед ударом. Молот попадёт туда, куда ты смотришь.&lt;/b&gt;"]
-n_ford["&lt;img width='104' height='76' src='assets/backgrounds/market/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У ворот Каменного Брода девочка пытается вытащить колесо телеги из&lt;/b&gt;"]
-n_cart["&lt;img width='104' height='76' src='assets/backgrounds/market/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Колесо высвобождается. Девочка указывает короткую дорогу к рынку.&lt;/b&gt;"]
-n_marketWitness["&lt;img width='104' height='76' src='assets/backgrounds/market/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Девочка приводит владельца телеги. Он поручается за Кайрена перед &lt;/b&gt;"]
-n_market["&lt;img width='104' height='76' src='assets/backgrounds/market/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;cartHelp == 1&lt;/b&gt;"]
-n_marketTrade["&lt;img width='104' height='76' src='assets/backgrounds/market/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск берёт в руки выкованную Кайреном скобу. На внутренней стороне&lt;/b&gt;"]
-n_fairTrade["&lt;img width='104' height='76' src='assets/backgrounds/market/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;fairTrade&lt;/b&gt;"]
-n_falseTrade["&lt;img width='104' height='76' src='assets/backgrounds/market/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Скоба ломается при проверке. Веск оставляет товар у себя и отказыв&lt;/b&gt;"]
-n_bog["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У болотного фонаря туман складывается в фигуру в капюшоне. Из-под &lt;/b&gt;"]
-n_respect["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Глаза исчезают в тумане. Туманница освобождает тропу.&lt;/b&gt;"]
-n_detour["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R1&lt;/b&gt;"]
-n_bogReturn["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен снова у болотного фонаря. Прежняя тропа ушла под воду, и до&lt;/b&gt;"]
-n_guild["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tradeOpen == 1&lt;/b&gt;"]
-n_guildSponsor["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Веск заранее отправил записку о честной торговле. По ней Кайрена п&lt;/b&gt;"]
-n_guildOutside["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;За дверями гильдии видна Доска имён. За спиной слышатся шаги.&lt;/b&gt;"]
-n_guildMeeting["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мне сказали, что на твоём Испытании погасла Чаша. Расскажи, как эт&lt;/b&gt;"]
-n_tellTruth["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Огонь погас у меня в ладонях. Я до сих пор не понимаю почему.&lt;/b&gt;"]
-n_addColor["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;В Чаше и до меня почти ничего не осталось. Любого ждало бы то же.&lt;/b&gt;"]
-n_workshop["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tournamentLost == 1&lt;/b&gt;"]
-n_guildReview["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Твои слова о Чаше подтверждены. Вот свободное место у горна.&lt;/b&gt;"]
-n_workshopTraining["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен пропустил сто ударов. Прежде чем пустить его к заготовке, м&lt;/b&gt;"]
-n_workshopReady["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Не держи заготовку голой рукой. Поможешь заново зажать её?&lt;/b&gt;"]
-n_aldarReturnsFavor["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У колодца ты меня выслушал. Если в цехе будут вопросы, скажу, что &lt;/b&gt;"]
-n_workshopChoice["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Помочь Альдару с заготовкой&lt;/b&gt;"]
-n_helpAldar["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Вот теперь держится. Спасибо.&lt;/b&gt;"]
-n_meetTorna["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;aldarHelp == 1&lt;/b&gt;"]
-n_tornaTogether["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка, которую они закрепили вдвоём, выдерживает проверку. Аль&lt;/b&gt;"]
-n_tornaChoice["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Так это ты из Плесов? Чаша тебя не запомнила, зато весь цех уже зн&lt;/b&gt;"]
-n_holdTongue["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен проверяет крепление молота и возвращается к работе.&lt;/b&gt;"]
-n_snapAtTorna["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;На турнире посмотрим, кто тут запоминается.&lt;/b&gt;"]
-n_tournament["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;extraHour == 1&lt;/b&gt;"]
-n_tournamentSpare["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен достаёт запасную скобу, выкованную после сотого удара, и за&lt;/b&gt;"]
-n_tournamentCalmCheck["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;tornaCalm == 1&lt;/b&gt;"]
-n_tournamentTip["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Ты не стал спорить у стола. Посмотри на край: выправляй его с сере&lt;/b&gt;"]
-n_tournamentChoice["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Заготовка ведёт в сторону. До сигнала судьи остался один удар.&lt;/b&gt;"]
-n_tournamentReturn["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R-A&lt;/b&gt;"]
-n_tournamentSuccess["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Судья проводит пальцем по ровному краю изделия и отмечает работу К&lt;/b&gt;"]
-n_afterTournament["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У тебя в сумке чужая застёжка. Её уже ищут.&lt;/b&gt;"]
-n_returnFind["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;returnFind&lt;/b&gt;"]
-n_hideFind["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Вещь остаётся в сумке. Фарран велит Кайрену явиться в Совет через &lt;/b&gt;"]
-n_offer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;foundReturned == 1&lt;/b&gt;"]
-n_offerWithWitness["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фарран приводит владельца застёжки. Тот подтверждает, что Кайрен в&lt;/b&gt;"]
-n_offerChoice["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Работу запишут на меня. Зато я проведу тебя туда, куда одиночке вх&lt;/b&gt;"]
-n_refuseOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;refuseOffer&lt;/b&gt;"]
-n_acceptOffer["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;acceptOffer&lt;/b&gt;"]
-n_night["&lt;img width='104' height='76' src='assets/backgrounds/smithy/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Накануне Совета в кузнице холодно. Кайрен смотрит на оберег Лиры и&lt;/b&gt;"]
-n_reflect["&lt;img width='104' height='76' src='assets/backgrounds/smithy/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;reflect&lt;/b&gt;"]
-n_route["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Четыре пути&lt;/b&gt;"]
-n_exile["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельный Шип&lt;/b&gt;"]
-n_meetVulture["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельная птица цепляется когтями за камень. На тропу выходят отве&lt;/b&gt;"]
-n_shareFood["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Стервятник складывает крылья. Отверженные пропускают Кайрена к сво&lt;/b&gt;"]
-n_takeFood["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Птица бьёт крыльями. Камни засыпают тропу, и Кайрен возвращается в&lt;/b&gt;"]
-n_exileReturn["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R2&lt;/b&gt;"]
-n_traveler["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Странствующий работник&lt;/b&gt;"]
-n_giveWater["&lt;img width='104' height='76' src='assets/backgrounds/marsh/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Ремеслу дорога всегда найдётся. Даже если гильдия её не видит.&lt;/b&gt;"]
-n_guard["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Служба у Фаррана&lt;/b&gt;"]
-n_report["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Фарран принимает показания и отправляет их в Совет.&lt;/b&gt;"]
-n_keepQuiet["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен промолчит о поборах. На тренировке он ещё может показать, ч&lt;/b&gt;"]
-n_drill["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Во время учебного боя напарник теряет равновесие.&lt;/b&gt;"]
-n_drillQuiet["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Во время учебного боя напарник теряет равновесие.&lt;/b&gt;"]
-n_drillFailed["&lt;img width='104' height='76' src='assets/backgrounds/guildhouse/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрена отправляют в наряд вне очереди. Повторного боя не будет.&lt;/b&gt;"]
-n_council["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Путь к Молитвенной Печи&lt;/b&gt;"]
-n_catacombs["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;У решётки с огнём стоит каменный Палач. Повязка скрывает его глаза&lt;/b&gt;"]
-n_liftRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Каменный Палач отступает в нишу и открывает путь к Печи.&lt;/b&gt;"]
-n_tearRibbons["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Камень закрывает вход. Кайрен возвращается в зал Совета.&lt;/b&gt;"]
-n_councilReturn["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Возврат R3&lt;/b&gt;"]
-n_furnace["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;breathing == 1&lt;/b&gt;"]
-n_furnaceBreath["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен вспоминает урок Старца и задерживает руку на выдохе. Сквозн&lt;/b&gt;"]
-n_furnaceChoice["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пламя тянется к дверце, а заслонка едва двигается.&lt;/b&gt;"]
-n_furnaceRetry["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Посмотри, куда тянется пламя. Ему нужен воздух снизу.&lt;/b&gt;"]
-n_expose["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Подумай, Кайрен. Совет услышит только одну версию.&lt;/b&gt;"]
-n_evidence["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен предъявляет свидетельства. Совет отстраняет Мару от должнос&lt;/b&gt;"]
-n_pact["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Скрытая ветка сговора&lt;/b&gt;"]
-n_confess["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Кайрен перед Советом рассказывает, как получил печать.&lt;/b&gt;"]
-n_conceal["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;conceal&lt;/b&gt;"]
-n_conclusion["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Совет заканчивает заседание. Кайрен решает вернуться домой и работ&lt;/b&gt;"]
-n_endingNames["&lt;img width='104' height='76' src='assets/backgrounds/catacombs/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Имя на Доске&lt;/b&gt;"]:::ending
-n_endingAsh["&lt;img width='104' height='76' src='assets/backgrounds/ash-plains/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пепельная заря&lt;/b&gt;"]:::ending
-n_endingCraft["&lt;img width='104' height='76' src='assets/backgrounds/smithy/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Мастер&lt;/b&gt;"]:::ending
-n_endingQuiet["&lt;img width='104' height='76' src='assets/backgrounds/smithy/alternate.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Тихий огонь&lt;/b&gt;"]:::ending
-n_endingSeal["&lt;img width='104' height='76' src='assets/backgrounds/council-hall/main.png' alt=''/&gt;&lt;br/&gt;&lt;b&gt;Пустой с печатью&lt;/b&gt;"]:::ending
-n_credits["&lt;b&gt;Конец&lt;/b&gt;"]
-n_prologue --&gt; n_trial
-n_trial --&gt; |"Признать неудачу"| n_honest
-n_trial --&gt; |"Обвинить человека у Чаши"| n_blame
-n_honest --&gt; n_well
-n_blame --&gt; n_well
-n_well --&gt; |"admitted == 1"| n_wellWitness
-n_well --&gt; n_wellChoice
-n_wellWitness --&gt; n_wellChoice
-n_wellChoice --&gt; |"Поблагодарить Альдара"| n_gratitude
-n_wellChoice --&gt; |"Ответить резко"| n_dismiss
-n_gratitude --&gt; n_forgeNight
-n_dismiss --&gt; n_forgeNight
-n_forgeNight --&gt; |"Взяться за молот"| n_practice
-n_forgeNight --&gt; |"Уйти спать"| n_herbs
-n_practice --&gt; |"Остаться ещё на час"| n_overtime
-n_practice --&gt; |"Закончить на сегодня"| n_herbs
-n_overtime --&gt; n_herbs
-n_herbs --&gt; |"Собрать травы"| n_helpLira
-n_herbs --&gt; |"Отправиться в путь"| n_road
-n_helpLira --&gt; n_road
-n_road --&gt; |"herbalKit == 1"| n_roadMedicine
-n_road --&gt; n_roadChoice
-n_roadMedicine --&gt; n_roadChoice
-n_roadChoice --&gt; |"Расспросить Странника"| n_lesson
-n_roadChoice --&gt; |"Идти дальше"| n_ford
-n_lesson --&gt; n_ford
-n_ford --&gt; |"Помочь с телегой"| n_cart
-n_ford --&gt; |"Пройти к лавке Веска"| n_market
-n_cart --&gt; n_market
-n_marketWitness --&gt; n_marketTrade
-n_market --&gt; |"cartHelp == 1"| n_marketWitness
-n_market --&gt; n_marketTrade
-n_marketTrade --&gt; |"Показать трещину"| n_fairTrade
-n_marketTrade --&gt; |"Скрыть изъян"| n_falseTrade
-n_fairTrade --&gt; n_bog
-n_falseTrade --&gt; n_bog
-n_bog --&gt; |"Подождать и пройти тихо"| n_respect
-n_bog --&gt; |"Рвануть через топь"| n_detour
-n_respect --&gt; n_guild
-n_detour --&gt; n_bogReturn
-n_bogReturn --&gt; n_guild
-n_guild --&gt; |"tradeOpen == 1"| n_guildSponsor
-n_guild --&gt; n_guildOutside
-n_guildSponsor --&gt; n_guildMeeting
-n_guildOutside --&gt; n_guildMeeting
-n_guildMeeting --&gt; |"Честно рассказать о неудаче"| n_tellTruth
-n_guildMeeting --&gt; |"Приукрасить историю"| n_addColor
-n_tellTruth --&gt; n_workshop
-n_addColor --&gt; n_workshop
-n_workshop --&gt; |"Турнир уже закрыт"| n_afterTournament
-n_workshop --&gt; |"maraTruth == 1"| n_guildReview
-n_workshop --&gt; n_workshopTraining
-n_guildReview --&gt; n_workshopTraining
-n_workshopTraining --&gt; |"trained == 1"| n_workshopReady
-n_workshopTraining --&gt; n_workshopReady
-n_workshopReady --&gt; |"Альдар помнит благодарность"| n_aldarReturnsFavor
-n_workshopReady --&gt; n_workshopChoice
-n_aldarReturnsFavor --&gt; n_workshopChoice
-n_workshopChoice --&gt; |"Помочь Альдару с заготовкой"| n_helpAldar
-n_workshopChoice --&gt; |"Вернуться к своей работе"| n_meetTorna
-n_helpAldar --&gt; n_meetTorna
-n_meetTorna --&gt; |"aldarHelp == 1"| n_tornaTogether
-n_meetTorna --&gt; n_tornaChoice
-n_tornaTogether --&gt; n_tornaChoice
-n_tornaChoice --&gt; |"Выдержать насмешку"| n_holdTongue
-n_tornaChoice --&gt; |"Ответить Торне"| n_snapAtTorna
-n_holdTongue --&gt; n_tournament
-n_snapAtTorna --&gt; n_tournament
-n_tournament --&gt; |"extraHour == 1"| n_tournamentSpare
-n_tournament --&gt; n_tournamentCalmCheck
-n_tournamentSpare --&gt; n_tournamentCalmCheck
-n_tournamentCalmCheck --&gt; |"tornaCalm == 1"| n_tournamentTip
-n_tournamentCalmCheck --&gt; n_tournamentChoice
-n_tournamentTip --&gt; n_tournamentChoice
-n_tournamentChoice --&gt; |"Остановиться и выровнять заготовку"| n_tournamentSuccess
-n_tournamentChoice --&gt; |"Ударить, пока есть время"| n_tournamentReturn
-n_tournamentReturn --&gt; n_workshop
-n_tournamentSuccess --&gt; n_afterTournament
-n_afterTournament --&gt; |"Вернуть находку"| n_returnFind
-n_afterTournament --&gt; |"Спрятать находку"| n_hideFind
-n_returnFind --&gt; n_offer
-n_hideFind --&gt; n_offer
-n_offer --&gt; |"foundReturned == 1"| n_offerWithWitness
-n_offer --&gt; n_offerChoice
-n_offerWithWitness --&gt; n_offerChoice
-n_offerChoice --&gt; |"Отказаться от сделки"| n_refuseOffer
-n_offerChoice --&gt; |"Принять печать гильдии"| n_acceptOffer
-n_refuseOffer --&gt; n_night
-n_acceptOffer --&gt; n_pact
-n_night --&gt; |"Разобрать свои ошибки за день"| n_reflect
-n_night --&gt; |"Лечь спать"| n_route
-n_reflect --&gt; n_route
-n_route --&gt; |"Отправиться к отверженным на Пепельный Шип"| n_exile
-n_route --&gt; |"Искать работу на дорогах королевства"| n_traveler
-n_route --&gt; |"Пойти на службу к Фаррану"| n_guard
-n_route --&gt; |"Попросить испытания у Молитвенной Печи"| n_council
-n_exile --&gt; n_meetVulture
-n_meetVulture --&gt; |"Поделиться пайком"| n_shareFood
-n_meetVulture --&gt; |"Отнять припасы"| n_takeFood
-n_shareFood --&gt; n_endingAsh
-n_takeFood --&gt; n_exileReturn
-n_exileReturn --&gt; n_endingSeal
-n_traveler --&gt; |"Поделиться водой"| n_giveWater
-n_traveler --&gt; |"Пройти мимо"| n_endingQuiet
-n_giveWater --&gt; n_endingQuiet
-n_guard --&gt; |"Рассказать о поборах"| n_report
-n_guard --&gt; |"Промолчать"| n_keepQuiet
-n_report --&gt; n_drill
-n_keepQuiet --&gt; n_drillQuiet
-n_drill --&gt; |"Прикрыть напарника и удержать строй"| n_endingCraft
-n_drill --&gt; |"Гнаться за победой в одиночку"| n_drillFailed
-n_drillQuiet --&gt; |"Прикрыть напарника и удержать строй"| n_endingQuiet
-n_drillQuiet --&gt; |"Гнаться за победой в одиночку"| n_drillFailed
-n_drillFailed --&gt; n_endingQuiet
-n_council --&gt; n_catacombs
-n_catacombs --&gt; |"Бережно снять ленты"| n_liftRibbons
-n_catacombs --&gt; |"Сорвать ленты"| n_tearRibbons
-n_liftRibbons --&gt; n_furnace
-n_tearRibbons --&gt; n_councilReturn
-n_councilReturn --&gt; n_conclusion
-n_furnace --&gt; |"breathing == 1"| n_furnaceBreath
-n_furnace --&gt; n_furnaceChoice
-n_furnaceBreath --&gt; n_furnaceChoice
-n_furnaceChoice --&gt; |"Приоткрыть нижнюю заслонку"| n_expose
-n_furnaceChoice --&gt; |"Открыть дверцу шире"| n_furnaceRetry
-n_furnaceRetry --&gt; |"Последовать совету Ансельма"| n_expose
-n_furnaceRetry --&gt; |"Остановить испытание"| n_conclusion
-n_expose --&gt; |"Предъявить свидетельства"| n_evidence
-n_expose --&gt; |"Уступить Маре"| n_conclusion
-n_evidence --&gt; n_endingNames
-n_pact --&gt; |"Сознаться публично"| n_confess
-n_pact --&gt; |"Промолчать"| n_conceal
-n_confess --&gt; n_endingQuiet
-n_conceal --&gt; n_endingSeal
-n_conclusion --&gt; n_endingQuiet
-n_endingNames --&gt; n_credits
-n_endingAsh --&gt; n_credits
-n_endingCraft --&gt; n_credits
-n_endingQuiet --&gt; n_credits
-n_endingSeal --&gt; n_credits
-classDef ending fill:#544028,stroke:#e4b85c,color:#fff;</pre>
-<script src="lib/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,securityLevel:"loose",theme:"dark",maxEdges:500,flowchart:{useMaxWidth:false,htmlLabels:true}});</script>
-</html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Искатель огня • Карта</title><style>body{background:#161617;color:#efe3d2;font:17px/1.5 system-ui;max-width:780px;margin:auto;padding:5vw}h1,h2{font-family:Georgia,serif}h2{font-size:22px;margin:0 0 10px}a{color:#ffbf78;display:block;padding:5px 0}article{padding:20px;border-bottom:1px solid #554538;scroll-margin:20px}article:target{background:#382a20;border-left:3px solid #f99a46}small{color:#d39d65}</style>
+<a href="index.html">← К новелле</a><h1>Искатель огня</h1><p>Карта содержит спойлеры. Нажмите на вариант, чтобы перейти к следующей сцене. Для возврата используйте кнопку «Назад» браузера.</p>
+<article id="s1"><small>1</small><h2>Гаснущая Чаша</h2><a href="#s2">Признать неудачу и вернуться домой → 2 · Разговор с родителями</a><a href="#s3">Обвинить других и остаться на площади → 3 · Спор на площади</a><a href="#s4">Уйти к реке → 4 · Встреча на берегу</a></article>
+<article id="s2"><small>2</small><h2>Разговор с родителями</h2><a href="#s5">Принять урок Гарта → 5 · Сто ударов</a><a href="#s6">Помочь Лире → 6 · Сбор трав</a></article>
+<article id="s3"><small>3</small><h2>Спор на площади</h2><a href="#s7">Извиниться и поговорить с Альдаром → 7 · Предложение Альдара</a><a href="#s8">Принять общественное поручение → 8 · Деревенская жаровня</a></article>
+<article id="s4"><small>4</small><h2>Встреча на берегу</h2><a href="#s9">Выслушать Странника → 9 · Урок Странника</a><a href="#s6">Вернуться к Лире → 6 · Сбор трав</a></article>
+<article id="s5"><small>5</small><h2>Сто ударов</h2><a href="#s10">Завершить работу → 10 · Последний заказ в Плесах</a><a href="#s11">Оставить работу и уйти → 11 · Самостоятельная дорога</a></article>
+<article id="s6"><small>6</small><h2>Сбор трав</h2><a href="#s12">Взять травы для доставки → 12 · Посылка Лиры</a><a href="#s10">Остаться и помочь соседям → 10 · Последний заказ в Плесах</a></article>
+<article id="s7"><small>7</small><h2>Предложение Альдара</h2><a href="#s13">Принять письмо → 13 · Письмо Альдара</a><a href="#s11">Отказаться от рекомендации → 11 · Самостоятельная дорога</a></article>
+<article id="s8"><small>8</small><h2>Деревенская жаровня</h2><a href="#s10">Починить жаровню → 10 · Последний заказ в Плесах</a><a href="#s14">Бросить поручение и уйти с обозом → 14 · Караван на тракте</a></article>
+<article id="s9"><small>9</small><h2>Урок Странника</h2><a href="#s14">Помочь обозу → 14 · Караван на тракте</a><a href="#s15">Исследовать старый знак → 15 · Лесная развилка</a></article>
+<article id="s10"><small>10</small><h2>Последний заказ в Плесах</h2><a href="#s16">Идти через старый мост → 16 · Старый мост</a><a href="#s17">Идти к торговым воротам → 17 · Телега Веска</a></article>
+<article id="s11"><small>11</small><h2>Самостоятельная дорога</h2><a href="#s16">Выбрать мост → 16 · Старый мост</a><a href="#s15">Выбрать лесную тропу → 15 · Лесная развилка</a></article>
+<article id="s12"><small>12</small><h2>Посылка Лиры</h2><a href="#s17">Доставить травы через рынок → 17 · Телега Веска</a><a href="#s15">Пойти через лес → 15 · Лесная развилка</a></article>
+<article id="s13"><small>13</small><h2>Письмо Альдара</h2><a href="#s17">Показать письмо торговцам → 17 · Телега Веска</a><a href="#s20">Пойти на северную заставу → 20 · Северная застава</a></article>
+<article id="s14"><small>14</small><h2>Караван на тракте</h2><a href="#s20">Остаться с обозом → 20 · Северная застава</a><a href="#s15">Оставить обоз → 15 · Лесная развилка</a></article>
+<article id="s15"><small>15</small><h2>Лесная развилка</h2><a href="#s18">Выбрать Туманные Топи → 18 · Кромка Туманных Топей</a><a href="#s16">Выбрать обход к мосту → 16 · Старый мост</a></article>
+<article id="s15R"><small>15R</small><h2>Лесная развилка</h2><a href="#s16">Лесная развилка → 16 · Старый мост</a></article>
+<article id="s16"><small>16</small><h2>Старый мост</h2><a href="#s21">Помочь починить перила → 21 · Сделка у Веска</a><a href="#s23">Не задерживаться и идти к парому → 23 · Речной паром</a></article>
+<article id="s17"><small>17</small><h2>Телега Веска</h2><a href="#s21">Освободить телегу → 21 · Сделка у Веска</a><a href="#s24">Пройти к ремесленным рядам → 24 · Ремесленные ряды</a></article>
+<article id="s18"><small>18</small><h2>Кромка Туманных Топей</h2><a href="#s19">Войти в туман → 19 · Знаки на мостках</a><a href="#s23">Выбрать безопасный обход → 23 · Речной паром</a></article>
+<article id="s19"><small>19</small><h2>Знаки на мостках</h2><a href="#s22">Идти по отметкам → 22 · Туманница</a><a href="#s23">Сойти на берег → 23 · Речной паром</a></article>
+<article id="s20"><small>20</small><h2>Северная застава</h2><a href="#s25">Принять поручение Фаррана → 25 · Сборы у заставы</a><a href="#s24">Отказаться от поручения → 24 · Ремесленные ряды</a></article>
+<article id="s21"><small>21</small><h2>Сделка у Веска</h2><a href="#s26">Сказать об изъяне → 26 · Честный договор</a><a href="#s27">Скрыть изъян → 27 · Претензия торговца</a></article>
+<article id="s22"><small>22</small><h2>Туманница</h2><a href="#s23">Пройти спокойно → 23 · Речной паром</a><a href="#s15R">Потревожить Туманницу → 15R · Лесная развилка</a></article>
+<article id="s23"><small>23</small><h2>Речной паром</h2><a href="#s28">Разделить воду и поговорить → 28 · Приют Странника</a><a href="#s24">Продолжить путь без остановки → 24 · Ремесленные ряды</a></article>
+<article id="s24"><small>24</small><h2>Ремесленные ряды</h2><a href="#s29">Согласиться работать вместе → 29 · Общая кузница Торны</a><a href="#s30">Выбрать самостоятельное состязание → 30 · Ярмарочное состязание</a></article>
+<article id="s25"><small>25</small><h2>Сборы у заставы</h2><a href="#s31">Сообщить о расхождении → 31 · Проверка сборов Фаррана</a><a href="#s30">Не вмешиваться → 30 · Ярмарочное состязание</a></article>
+<article id="s26"><small>26</small><h2>Честный договор</h2><a href="#s32">Взять официальный заказ → 32 · Запись в журнале гильдии</a><a href="#s29">Помочь независимым мастерам → 29 · Общая кузница Торны</a></article>
+<article id="s27"><small>27</small><h2>Претензия торговца</h2><a href="#s29">Признать ошибку и отработать долг → 29 · Общая кузница Торны</a><a href="#s37">Принять сомнительное покровительство → 37 · Предложение Мары</a></article>
+<article id="s28"><small>28</small><h2>Приют Странника</h2><a href="#s36">Попросить дорогу к Ансельму → 36 · Архив Ансельма</a><a href="#s29">Пойти в общую кузницу → 29 · Общая кузница Торны</a></article>
+<article id="s29"><small>29</small><h2>Общая кузница Торны</h2><a href="#s33">Подготовиться к турниру → 33 · Подготовка к турниру</a><a href="#s36">Искать совет Ансельма → 36 · Архив Ансельма</a></article>
+<article id="s30"><small>30</small><h2>Ярмарочное состязание</h2><a href="#s33">Записаться по правилам → 33 · Подготовка к турниру</a><a href="#s37">Встретиться с покровителем → 37 · Предложение Мары</a></article>
+<article id="s31"><small>31</small><h2>Проверка сборов Фаррана</h2><a href="#s36">Отнести копии в архив → 36 · Архив Ансельма</a><a href="#s32">Подать заявку на вступление → 32 · Запись в журнале гильдии</a></article>
+<article id="s32"><small>32</small><h2>Запись в журнале гильдии</h2><a href="#s36">Рассказать правду → 36 · Архив Ансельма</a><a href="#s37">Приукрасить историю → 37 · Предложение Мары</a></article>
+<article id="s33"><small>33</small><h2>Подготовка к турниру</h2><a href="#s34">Выйти на турнир → 34 · Заявка на турнир</a><a href="#s38">Подать независимое прошение → 38 · Независимое прошение</a></article>
+<article id="s33R"><small>33R</small><h2>Подготовка</h2><a href="#s38">Подготовка → 38 · Независимое прошение</a></article>
+<article id="s34"><small>34</small><h2>Заявка на турнир</h2><a href="#s35">Подать заявку → 35 · Подготовка работы</a><a href="#s38">Отозвать заявку → 38 · Независимое прошение</a></article>
+<article id="s35"><small>35</small><h2>Подготовка работы</h2><a href="#s39">Выйти на состязание → 39 · Турнир мастеров</a><a href="#s42">Помочь соседу и уйти → 42 · Чужой знак</a></article>
+<article id="s36"><small>36</small><h2>Архив Ансельма</h2><a href="#s40">Изучить исправления → 40 · Поддельные записи</a><a href="#s38">Не заниматься архивом → 38 · Независимое прошение</a></article>
+<article id="s37"><small>37</small><h2>Предложение Мары</h2><a href="#s38">Отказаться от сделки → 38 · Независимое прошение</a><a href="#s41">Принять сделку → 41 · Цена сговора</a></article>
+<article id="s38"><small>38</small><h2>Независимое прошение</h2><a href="#s44">Подать прошение сразу → 44 · Распределение Совета</a><a href="#s42">Помочь найти знак → 42 · Чужой знак</a></article>
+<article id="s39"><small>39</small><h2>Турнир мастеров</h2><a href="#s42">К ≥ 15 → 42 · Чужой знак</a><a href="#s33R">К < 15 → 33R · Подготовка</a></article>
+<article id="s40"><small>40</small><h2>Поддельные записи</h2><a href="#s44">Сохранить копии и сообщить Совету → 44 · Распределение Совета</a><a href="#s41">Передать журналы Маре → 41 · Цена сговора</a></article>
+<article id="s41"><small>41</small><h2>Цена сговора</h2><a href="#s45">Публично сознаться → 45 · Возвращение печати</a><a href="#s46">Сохранить молчание → 46 · Разоблачение сговора</a></article>
+<article id="s42"><small>42</small><h2>Чужой знак</h2><a href="#s44">Вернуть знак владельцу → 44 · Распределение Совета</a><a href="#s43">Утаить находку → 43 · Городское поручение</a></article>
+<article id="s43"><small>43</small><h2>Городское поручение</h2><a href="#s44">Выполнить работу и подать прошение → 44 · Распределение Совета</a><a href="#s53">Уйти на вольную дорогу → 53 · Странствующий работник</a></article>
+<article id="s44"><small>44</small><h2>Распределение Совета</h2><a href="#s47">К < 10 → 47 · Девочка на Пепельном Шипе</a><a href="#s53">10 ≤ К ≤ 14 → 53 · Странствующий работник</a><a href="#s55">15 ≤ К ≤ 24 → 55 · Служба у Фаррана</a><a href="#s57">К ≥ 25 → 57 · Зал Совета и катакомбы</a></article>
+<article id="s45"><small>45</small><h2>Возвращение печати</h2><a href="#s72">Признание зафиксировано → 72 · Финальная сводка</a></article>
+<article id="s46"><small>46</small><h2>Разоблачение сговора</h2><a href="#s72">Сговор подтверждён → 72 · Финальная сводка</a></article>
+<article id="s47"><small>47</small><h2>Девочка на Пепельном Шипе</h2><a href="#s48">Помочь девочке → 48 · Дровяной склад</a><a href="#s51">Не помогать девочке → 51 · У очага отверженных</a></article>
+<article id="s47R"><small>47R</small><h2>Поселение</h2><a href="#s51">Поселение → 51 · У очага отверженных</a></article>
+<article id="s48"><small>48</small><h2>Дровяной склад</h2><a href="#s49">Донести связки → 49 · Площадка припасов</a><a href="#s51">Остаться у очага → 51 · У очага отверженных</a></article>
+<article id="s49"><small>49</small><h2>Площадка припасов</h2><a href="#s50">Идти к птице → 50 · Стервятник у тропы</a><a href="#s51">Вернуться к очагу → 51 · У очага отверженных</a></article>
+<article id="s50"><small>50</small><h2>Стервятник у тропы</h2><a href="#s52">Поделиться пайком → 52 · Вердикт отверженных</a><a href="#s47R">Забрать чужой паёк → 47R · Поселение</a></article>
+<article id="s51"><small>51</small><h2>У очага отверженных</h2><a href="#s52">Помочь с общей жаровней → 52 · Вердикт отверженных</a><a href="#s72">Уйти без помощи → 72 · Финальная сводка</a></article>
+<article id="s52"><small>52</small><h2>Вердикт отверженных</h2><a href="#s72">Сведения об общине → 72 · Финальная сводка</a></article>
+<article id="s53"><small>53</small><h2>Странствующий работник</h2><a href="#s54">Передать флягу → 54 · Заказ дорожного мастера</a><a href="#s65">Пройти мимо → 65 · Обычное ремесло</a></article>
+<article id="s54"><small>54</small><h2>Заказ дорожного мастера</h2><a href="#s65">Вернуть лишнюю монету → 65 · Обычное ремесло</a><a href="#s67">Скрыть лишнюю плату → 67 · Последствия ошибочного решения</a></article>
+<article id="s55"><small>55</small><h2>Служба у Фаррана</h2><a href="#s56">Доложить о нарушении → 56 · Учебное состязание</a><a href="#s67">Промолчать → 67 · Последствия ошибочного решения</a></article>
+<article id="s56"><small>56</small><h2>Учебное состязание</h2><a href="#s68">К ≥ 30 → 68 · Рекомендация Фаррана</a><a href="#s67">К < 30 → 67 · Последствия ошибочного решения</a></article>
+<article id="s57"><small>57</small><h2>Зал Совета и катакомбы</h2><a href="#s58">Попросить совет и войти в главный проход → 58 · Преддверие катакомб</a><a href="#s61">Выбрать боковую дверь → 61 · Боковые катакомбы</a></article>
+<article id="s57R"><small>57R</small><h2>Вход в катакомбы</h2><a href="#s61">Вход в катакомбы → 61 · Боковые катакомбы</a></article>
+<article id="s58"><small>58</small><h2>Преддверие катакомб</h2><a href="#s59">Прочитать знаки → 59 · Зал древних лент</a><a href="#s61">Выбрать боковую дверь → 61 · Боковые катакомбы</a></article>
+<article id="s59"><small>59</small><h2>Зал древних лент</h2><a href="#s60">Идти к статуе → 60 · Скорчившаяся статуя</a><a href="#s65">Отказаться от испытания → 65 · Обычное ремесло</a></article>
+<article id="s60"><small>60</small><h2>Скорчившаяся статуя</h2><a href="#s62">Снять ленты бережно → 62 · Испытание Печи</a><a href="#s57R">Сорвать ленты → 57R · Вход в катакомбы</a></article>
+<article id="s61"><small>61</small><h2>Боковые катакомбы</h2><a href="#s62">Помочь расчистить дверь → 62 · Испытание Печи</a><a href="#s65">Отказаться и вернуться к ремеслу → 65 · Обычное ремесло</a></article>
+<article id="s62"><small>62</small><h2>Испытание Печи</h2><a href="#s66">К ≥ 45 → 66 · Свидетельства перед Советом</a><a href="#s63">К < 45 → 63 · Новое задание Ансельма</a></article>
+<article id="s63"><small>63</small><h2>Новое задание Ансельма</h2><a href="#s64">Помочь наставнику → 64 · Дополнительная проверка</a><a href="#s65">Отказаться от задания → 65 · Обычное ремесло</a></article>
+<article id="s64"><small>64</small><h2>Дополнительная проверка</h2><a href="#s66">К ≥ 45 → 66 · Свидетельства перед Советом</a><a href="#s65">К < 45 → 65 · Обычное ремесло</a></article>
+<article id="s65"><small>65</small><h2>Обычное ремесло</h2><a href="#s71">Выполнить заказ → 71 · Возвращение в Плесы</a><a href="#s67">Оставить заказ без объяснения → 67 · Последствия ошибочного решения</a></article>
+<article id="s66"><small>66</small><h2>Свидетельства перед Советом</h2><a href="#s69">Предъявить доказательства → 69 · Проверка свидетельств</a><a href="#s70">Уступить Маре → 70 · Присвоенное открытие</a></article>
+<article id="s67"><small>67</small><h2>Последствия ошибочного решения</h2><a href="#s71">Принять ответственность → 71 · Возвращение в Плесы</a><a href="#s72">Уйти без объяснения → 72 · Финальная сводка</a></article>
+<article id="s68"><small>68</small><h2>Рекомендация Фаррана</h2><a href="#s72">Рекомендация получена → 72 · Финальная сводка</a></article>
+<article id="s69"><small>69</small><h2>Проверка свидетельств</h2><a href="#s72">Доказательства подтверждены → 72 · Финальная сводка</a></article>
+<article id="s70"><small>70</small><h2>Присвоенное открытие</h2><a href="#s72">Доказательства не поданы → 72 · Финальная сводка</a></article>
+<article id="s71"><small>71</small><h2>Возвращение в Плесы</h2><a href="#s72">Честное возвращение → 72 · Финальная сводка</a></article>
+<article id="s72"><small>72</small><h2>Финальная сводка</h2><a href="#sE1">Финал → E1 · «Имя на Доске» — хорошая</a><a href="#sE2">Финал → E2 · «Пепельная заря» — альтернативная</a><a href="#sE3">Финал → E3 · «Тихий огонь» — нейтральная</a><a href="#sE4">Финал → E4 · «Пустой с печатью» — плохая</a></article>
+<article id="sE1"><small>E1</small><h2>«Имя на Доске» — хорошая</h2>Условия: К ≥ 40; Печь пройдена; доказательства предъявлены; нет нераскрытого сговора.</article>
+<article id="sE2"><small>E2</small><h2>«Пепельная заря» — альтернативная</h2>Условия: К ≥ 20; путь отверженных; Кайрен помог девочке и поделился пайком.</article>
+<article id="sE3"><small>E3</small><h2>«Тихий огонь» — нейтральная</h2>Условия: Публичное признание сговора либо ни одно из остальных условий не выполнено.</article>
+<article id="sE4"><small>E4</small><h2>«Пустой с печатью» — плохая</h2>Условия: Сговор и молчание либо К ≤ −40, если герой не признался в сговоре.</article>
