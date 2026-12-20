@@ -45,7 +45,11 @@
   // Each row follows the narration beats, then the outcomes in menu order.
   // A slash separates Kairen's pose from the other character's pose.
   // A colon changes the actor.
-  const fullBody = {"palms": ["hero", 1254, 1254, 60, 33, 396, 1220, 0, 418],
+  const fullBody = {
+    "stern": ["maraFix", 1254, 1254, 20, 72, 409, 1167, 0, 418],
+    "speak": ["maraFix", 1254, 1254, 427, 74, 815, 1165, 418, 836],
+    "laugh": ["maraFix", 1254, 1254, 842, 74, 1246, 1165, 836, 1254],
+    "palms": ["hero", 1254, 1254, 60, 33, 396, 1220, 0, 418],
     "defeated": ["hero", 1254, 1254, 464, 52, 791, 1215, 418, 836],
     "hammer": ["hero", 1254, 1254, 863, 29, 1234, 1218, 836, 1254],
     "walk": ["travel", 1254, 1254, 17, 101, 470, 1126, 0, 470],
@@ -161,6 +165,15 @@
   }
 
   function getCast() {
+    return currentCast().map(member => {
+      if (member.id !== "mara") return member;
+      const pose = member.src ? member.src.split("mara_").pop().split(".")[0] : member.pose;
+      const replacement = {angry:"stern", talking:"speak", laughing:"laugh"}[pose];
+      return replacement ? {id:"mara",pose:replacement} : member;
+    });
+  }
+
+  function currentCast() {
     if (!cues) buildCues();
     const cue = cues.get(text.textContent.trim());
     if (choices.classList.contains("hidden") && cue) return cue;
@@ -175,8 +188,8 @@
   const background = document.getElementById("bgLayer");
   const lighting = {
     fire: ["gart_smithy", "prayer_furnace", "ash_hearth", "torna_workshop", "ancient_hall"],
-    shade: ["misty_marsh", "ash_village", "ash_mountain_path", "forest_crossroads", "river_bank"],
-    dim: ["catacombs_entrance", "side_catacombs", "ribbon_hall", "ash_storage"]
+    shade: ["marsh_sign", "misty_marsh", "ash_village", "ash_mountain_path", "forest_crossroads", "river_bank"],
+    dim: ["blocked", "catacombs_entrance", "side_catacombs", "ribbon_hall", "ash_storage"]
   };
   new MutationObserver(schedule).observe(background, {attributes:true, attributeFilter:["src"]});
 
@@ -235,7 +248,10 @@
 
       slot.style.setProperty("--shadow-width", Math.min(slotWidth, bodyWidth * scale * 1.08) + "px");
       slot.style.setProperty("--shadow-height", Math.max(9, visibleHeight * .05) + "px");
-      slot.style.left = `${slotLeft}px`;
+      // Leave the warning stone visible beside the hero.
+      const offset = solo && place === "marsh_sign" && member.id === hero
+        ? Math.min(stageRect.width * .255, (slotWidth - bodyWidth * scale) / 2 - 3) : 0;
+      slot.style.left = `${slotLeft + offset}px`;
       slot.style.width = `${slotWidth}px`;
       slot.style.top = `${bottom - visibleHeight}px`;
       slot.style.height = `${visibleHeight}px`;
@@ -245,6 +261,7 @@
       image.style.top = `${2 - head * scale}px`;
       slot.dataset.character = member.id;
       slot.dataset.pose = member.pose;
+      slot.style.scale = member.pose === "speak" ? "-1 1" : "";
       if (image.getAttribute("src") !== source) {
         image.onload = () => {
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

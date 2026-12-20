@@ -9,6 +9,8 @@ engine.optimized=false
 transition=fade
 
 [bg]
+marsh_sign file=assets/backgrounds/marsh_sign.png
+blocked file=assets/backgrounds/blocked.png
 ancient_hall file=assets/backgrounds/ancient_hall.webp
 anselm_archive file=assets/backgrounds/anselm_archive.webp
 ash_hearth file=assets/backgrounds/ash_hearth.webp
@@ -504,7 +506,7 @@ goto s23
 
 scene s17
 hide all
-bg country_road
+bg city_gate
 show vesk
 "У городских ворот торговец Веск в красно-золотом наряде пытается освободить колесо застрявшей телеги."
 "Кайрен может помочь торговцу и попасть в его лавку либо пройти к свободным ремесленникам."
@@ -523,7 +525,7 @@ goto s24
 
 scene s18
 hide all
-bg misty_marsh
+bg marsh_sign
 show kairen embarrassed
 "На сухом островке перед мостками Кайрен читает предупреждение о Туманнице."
 "Он может войти в болото либо изменить маршрут и дойти до речной переправы."
@@ -643,7 +645,7 @@ goto s24
 
 scene s24
 hide all
-bg guild_hall
+bg torna_workshop
 show torna
 "Рыжеволосая Торна в кованом фартуке работает в открытой мастерской и сомневается в способностях новичка."
 "Она предлагает совместный ремонт или самостоятельную пробу на ярмарке."
@@ -898,7 +900,7 @@ goto s38
 
 scene s37
 hide all
-bg city_gate
+bg guild_hall
 show mara talking
 "Верховная мастерница предлагает записать работу Кайрена на своё имя и выдать ему гильдейскую печать."
 "Она обещает избавить его от испытаний и ожидания."
@@ -1001,7 +1003,7 @@ goto s46
 
 scene s42
 hide all
-bg city_gate
+bg council_entrance
 show farran
 "Кайрен находит потерянный знак стражи возле здания Совета."
 "Фарран спрашивает, видел ли герой пропажу."
@@ -1022,7 +1024,7 @@ goto s43
 
 scene s43
 hide all
-bg city_gate
+bg tournament_square
 show farran
 "После отказа от турнира или проверки знака Кайрен получает возможность помочь убрать площадь и починить общие инструменты."
 "Он может закончить поручение и вновь обратиться к Совету или оставить попытку вступления и стать дорожным работником."
@@ -1369,13 +1371,16 @@ goto s62
 scene x60_1
 set karma = karma - 15
 "При грубом обращении статуя запечатывает главный вход."
+hide all
+bg ribbon_hall
 "Кайрен возвращается через зал лент и преддверие ко входу в катакомбы."
+bg catacombs_entrance
 "Главный маршрут закрыт."
 goto s57R
 
 scene s61
 hide all
-bg side_catacombs
+bg blocked
 show anselm
 "У боковой двери обнаруживаются обломки старой решётки, которые можно безопасно убрать вместе с Ансельмом."
 "Кайрен вправе продолжить работу или отказаться от испытания."
@@ -1384,6 +1389,7 @@ menu
 "Отказаться и вернуться к ремеслу" -> x61_1
 
 scene x61_0
+bg side_catacombs
 set karma = karma + 10
 "После совместной работы открывается иной путь к Печи, без встречи со статуей."
 goto s62
@@ -1412,7 +1418,7 @@ goto s63
 
 scene s63
 hide all
-bg anselm_archive
+bg ancient_hall
 show anselm
 "Ансельм просит помочь привести в порядок древний зал."
 "Это единственный дополнительный шанс изменить результат через новый поступок, а не повторное начисление ранее полученной кармы."
@@ -1600,7 +1606,7 @@ goto s51
 
 scene s57R
 hide all
-bg council_hall
+bg catacombs_entrance
 show anselm
 "Ансельм предлагает расчистить ранее не посещённую боковую дверь."
 "Сцены преддверия, зала лент и статуи больше не доступны."
