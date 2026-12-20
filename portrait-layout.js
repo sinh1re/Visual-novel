@@ -44,83 +44,95 @@
 
   // Each row follows the narration beats, then the outcomes in menu order.
   // A slash separates Kairen's pose from the other character's pose.
-  // A colon changes the actor. A leading * requests a closer shot.
+  // A colon changes the actor.
+  const fullBody = {"palms": ["hero", 1254, 1254, 60, 33, 396, 1220, 0, 418],
+    "defeated": ["hero", 1254, 1254, 464, 52, 791, 1215, 418, 836],
+    "hammer": ["hero", 1254, 1254, 863, 29, 1234, 1218, 836, 1254],
+    "walk": ["travel", 1254, 1254, 17, 101, 470, 1126, 0, 470],
+    "letter": ["travel", 1254, 1254, 470, 97, 800, 1141, 470, 836],
+    "logs": ["travel", 1254, 1254, 877, 97, 1234, 1143, 836, 1254],
+    "tongs": ["family", 1254, 1254, 15, 26, 440, 1232, 0, 440],
+    "pendant": ["family", 1254, 1254, 452, 31, 848, 1233, 440, 848],
+    "sticks": ["family", 1254, 1254, 910, 334, 1218, 1227, 848, 1254],
+    "book": ["council", 1254, 1254, 17, 123, 414, 1137, 0, 416],
+    "seal": ["council", 1254, 1254, 418, 124, 806, 1134, 416, 822],
+    "orders": ["council", 1254, 1254, 823, 120, 1232, 1136, 822, 1254]};
   const direction = {
-    1: "n n/lira:h *q n/i q | t/gart:q a/i q",
+    1: "n n/lira:pendant palms defeated/i defeated | t/gart:q a/i walk",
     2: "n/t q/lira:t | t/m n/lira:h",
     3: "a/a e/t q/village_elder:s | t/h t/village_elder:t",
     4: "n/n n/t q/q | t/m n/lira:t",
-    5: "n/t q/q *q | n/m q/a",
+    5: "n/t q/q q | hammer/m defeated/a",
     6: "n/t q/h | t/h n/l",
-    7: "n/p n/t q/n | t/h n",
+    7: "n/p n/t q/n | letter/h walk",
     8: "n/t q/s | t/h q/i",
     9: "n/t q/q q | t/m q",
-    10: "n/m q/t | n q",
-    11: "n q *q | n q",
+    10: "n/tongs q/t | walk walk",
+    11: "walk q q | walk walk",
     12: "n/t q/h | t/h n",
-    13: "n/p q/t | t/h n",
+    13: "letter letter | letter walk",
     14: "n/s q/t | t/h n/r",
-    15: "n q *q q | n q",
-    16: "n q *q | t n",
+    15: "walk q n q | walk walk",
+    16: "n q q | t n",
     17: "n/t q/q | t/m n",
-    18: "n *q | q n",
-    19: "q n *q | n q",
-    20: "n/n n/t q/q | t/m q/q",
-    21: "n/p q/t *q | t/q q/p",
+    18: "n q | q n",
+    19: "walk n q | walk walk",
+    20: "n/orders n/t q/q | t/m e/q",
+    21: "n/p q/t q | t/q q/p",
     22: "tumannitsa:n q tumannitsa:b | tumannitsa:n tumannitsa:b",
     23: "n/r q/t | t/h n",
     24: "n/t q/p | t/h n",
-    25: "n/q q/t | t/q q/n",
+    25: "n/orders q/t | t/q e/n",
     26: "n/t q/p | t/m n",
     27: "q/a q/t | t/q q/mara:t",
     28: "n/m q/t | t/q n",
     29: "n/p q/t | t/h q",
     30: "n/t q/s | t/h q",
-    31: "q/q n/t | t/m n",
+    31: "q/orders n/t | t/m n",
     32: "n/s n/t q/n | t/h q/u",
     33: "n/t q/p n/h q | t/p n",
     34: "n/s q/t | t/h q/r",
-    35: "n/n q/s n/t | t/r n/h",
-    36: "q/q n/t | t/m n",
-    37: "q/t *mara:h | a/a q/h",
+    35: "hammer/n q/s n/t | t/r n/h",
+    36: "q/book n/t | t/m n",
+    37: "q/seal mara:h | a/a e/h",
     38: "n/t q/s | t/h n",
-    39: "n/s q/t *q | n/h q/s",
-    40: "n/q q/t *q | t/m q/mara:h",
-    41: "*q q/a q/t | t/a q/h",
-    42: "n/n q/q *q | t/m q",
+    39: "n/s q/t q | n/h defeated/s",
+    40: "n/book q/mara:t q | t/m e/mara:seal",
+    41: "defeated q/a q/t | t/a defeated/h",
+    42: "n/n q/q q | t/m q",
     43: "n/t q/q | t/m n",
     44: "n/s q/t | q/s n/r n/h n/t",
     45: "t/s q/t q | n/r",
-    46: "q/i *q q/s | q",
-    47: "n/n q/d n/d q/d n/d | n/h q/d",
-    48: "n/t q/r n/s | t/h n/r",
-    49: "n/t q/s | n n/r",
+    46: "q/i defeated defeated/s | defeated",
+    47: "n/n q/d n/d q/d n/d | n/sticks e/d",
+    48: "n/t q/r n/s | logs/h n/r",
+    49: "logs/t q/s | walk n/r",
     50: "vulture:n q vulture:b | vulture:n vulture:b",
     51: "n/r n/t q/s q | t/h n",
     52: "n/t q/s | n/r",
-    53: "n/r q/t n/s | t/h n",
-    54: "n/t q/r *q | t/h q",
-    55: "n/t q/q *q | t/m q/q",
+    53: "walk q/strannik:t n/strannik:q | t/strannik:m walk",
+    54: "n/t q/r q | t/h q",
+    55: "n/orders q/q q | t/m e/q",
     56: "n/farran:t n/s q | n/farran:m q/farran:q",
     57: "n/t q/q n/t q | t/m n",
-    58: "n/q q/t | t/m n",
+    58: "n/book q/t | t/m n",
     59: "n/t q/q | n q",
     60: "palach:n palach:b q | palach:n palach:b",
     61: "n/t q/q | t/m n",
-    62: "n q/t *q | n/m q/q",
+    62: "n q/t palms | n/m defeated/q",
     63: "n/t q/q | t/m n",
-    64: "n/t q/q *q | n/m q/q",
+    64: "n/t q/q palms | n/m defeated/q",
     65: "n/t q/s | t/h q/i",
-    66: "q/n *q | t/a q/h",
+    66: "q/n q | t/a q/h",
     67: "q/q q/t | t/m n",
-    68: "n/t n/m | t/m",
+    68: "n/orders n/m | t/m",
     69: "n/s q/t | n/h",
-    70: "q/h q/t | q",
+    70: "defeated/h q/t | defeated",
     71: "n/lira:h n/m q | n/m",
-    E1: "n/m n/council_chairman:h l/m",
-    E2: "n/h n/ash_thorn_resident:h l/l n/h",
-    E3: "n/h n/gart:m n/h",
-    E4: "*q q/council_chairman:s q/gart:q"
+    E1: "n/m n/council_chairman:h hammer/m",
+    E2: "n/h n/ash_thorn_resident:h l/sticks n/h",
+    E3: "n/h hammer/gart:m n/h",
+    E4: "defeated defeated/council_chairman:s defeated/gart:q"
   };
   const poses = {n:"neutral",q:"thoughtful",e:"embarrassed",a:"angry",t:"talking",h:"happy",l:"laughing",p:"proud",m:"amused",s:"serious",i:"irritated",u:"surprised",r:"relaxed",d:"sad",b:"alert"};
   let cues;
@@ -137,10 +149,10 @@
       scene.actions.filter(a=>a.type==="text").forEach((a,i)=>{
         const shot = shots[Math.min(i,shots.length-1)];
         if (!shot) return;
-        const cast = shot.replace("*","").split("/").map((token,j)=>{
+        const cast = shot.split("/").map((token,j)=>{
           const [id,code] = token.includes(":") ? token.split(":") : [j ? actors[key] : hero,token];
-          const pose = id==="vesk" && code==="q" ? "neutral" : id==="palach" && code==="b" ? "active" : poses[code];
-          return {id,pose,close:shot.startsWith("*")};
+          const pose = id==="vesk" && code==="q" ? "neutral" : id==="palach" && code==="b" ? "active" : poses[code] || code;
+          return {id,pose};
         });
         cues.set(a.text.trim(),cast);
       });
@@ -190,8 +202,10 @@
 
     slots.forEach(({ slot, image }, index) => {
       const member = cast[index];
-      const source = member && (member.src || pathFor(member.id, member.pose));
-      const dims = bounds[source];
+      const sheet = member && fullBody[member.pose];
+      const source = sheet ? 'assets/poses/' + sheet[0] + '.png' :
+        member && (member.src || pathFor(member.id, member.pose));
+      const dims = sheet ? sheet.slice(1) : bounds[source];
       if (!member || !dims || available < 30) {
         slot.hidden = true;
         return;
@@ -206,12 +220,15 @@
       const slotLeft = !solo && member.id !== hero ? stageRect.width / 2 + margin : margin;
 
       const ratio = member.id === "little_girl" ? 0.64 : 1;
-      const crop = member.close ? .61 : 1;
-      const base = member.close ? controlsRect.top - stageRect.top + 16 : bottom;
-      const heightLimit = member.close ? base - top - 8 : portraitHeight;
-      const scale = Math.min((heightLimit - 4) * ratio / (bodyHeight * crop), slotWidth / bodyWidth);
-      const visibleHeight = bodyHeight * scale * crop + 4;
-      slot.dataset.close = String(!!member.close);
+      image.style.clipPath = sheet
+        ? `inset(0 ${100*(1-sheet[8]/width)}% 0 ${100*sheet[7]/width}%)` : "";
+      // The forward boot extends under the adjacent sprite's sleeve.
+      if (member.pose === "walk") image.style.clipPath = "polygon(0 0,36% 0,36% 70%,40% 74%,40% 100%,0 100%)";
+      if (member.pose === "letter") image.style.clipPath = "polygon(36% 0,66% 0,66% 100%,40% 100%,40% 74%,36% 70%)";
+
+      const scale = Math.min((portraitHeight - 4) * ratio / bodyHeight, slotWidth / bodyWidth);
+      const visibleHeight = bodyHeight * scale + 4;
+
       const anchor = (left + right) / 2;
       const imageLeft = slotWidth / 2 - anchor * scale;
 
@@ -219,7 +236,7 @@
       slot.style.setProperty("--shadow-height", Math.max(9, visibleHeight * .05) + "px");
       slot.style.left = `${slotLeft}px`;
       slot.style.width = `${slotWidth}px`;
-      slot.style.top = `${base - visibleHeight}px`;
+      slot.style.top = `${bottom - visibleHeight}px`;
       slot.style.height = `${visibleHeight}px`;
       image.style.width = `${width * scale}px`;
       image.style.height = `${height * scale}px`;
