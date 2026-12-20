@@ -281,22 +281,52 @@
     const portraitHeight = Math.min(available - 10, stageRect.height * .84, stageRect.width * 1.82);
     const margin = Math.min(4, stageRect.width * 0.01);
 
-    slots.forEach(({ slot, image }, index) => {
+    slots.forEach((entry, index) => {
+      const { slot } = entry;
       const member = cast[index];
       const originalSource = member && (member.src || pathFor(member.id, member.pose));
       const key = originalSource && originalSource.split("/").pop().replace(/\.png$/, "");
       const sheet = member && (fullBody[member.pose] || updated[key]);
-      slot.dataset.legacy = String(!!member && !sheet && member.id !== hero);
+
       const source = sheet ? 'assets/poses/' + sheet[0] + '.png' :
         originalSource;
       const dims = sheet ? sheet.slice(1) : bounds[source];
       if (!member || !dims || available < 30) {
+        entry.pending = null;
         slot.hidden = true;
         return;
       }
 
 
-      const [width, height, left, head, right, feet, headCenter] = dims;
+      // Never apply another sheet's crop to the pixels still in the browser's image buffer.
+      if (entry.image.getAttribute("src") !== source) {
+        slot.hidden = true;
+        if (entry.pending?.getAttribute("src") !== source) {
+          const next = new Image();
+          entry.pending = next;
+          next.alt = "";
+          next.draggable = false;
+          next.src = source;
+          const commit = () => {
+            if (entry.pending !== next) return;
+            entry.pending = null;
+            entry.image.replaceWith(next);
+            entry.image = next;
+            entry.fresh = true;
+            schedule();
+          };
+          next.decode().then(commit, () => {
+            if (next.complete && next.naturalWidth) commit();
+            else if (!next.complete) next.onload = commit;
+            else if (entry.pending === next) entry.pending = null;
+          });
+        }
+        return;
+      }
+      entry.pending = null;
+      const image = entry.image;
+      slot.dataset.legacy = String(!sheet && member.id !== hero);
+      const [width, height, left, head, right, feet] = dims;
       const bodyHeight = feet - head;
       const bodyWidth = right - left;
 
@@ -330,15 +360,11 @@
       slot.dataset.character = member.id;
       slot.dataset.pose = member.pose;
       slot.style.scale = member.pose === "speak" ? "-1 1" : "";
-      if (image.getAttribute("src") !== source) {
-        image.onload = () => {
-          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            image.animate([{opacity:.55, translate:"0 3px"}, {opacity:1, translate:"0 0"}],
-              {duration:210, easing:"ease-out"});
-          }
-        };
-        image.src = source;
+      if (entry.fresh && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        image.animate([{opacity:.55, translate:"0 3px"}, {opacity:1, translate:"0 0"}],
+          {duration:210, easing:"ease-out"});
       }
+      entry.fresh = false;
       slot.hidden = false;
     });
   }
