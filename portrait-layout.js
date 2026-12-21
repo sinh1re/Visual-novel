@@ -75,9 +75,6 @@
     "ash_thorn_resident_talking": ["ash", 1254, 1254, 43, 31, 402, 1230, 0, 418],
     "little_girl_frightened": ["ash", 1254, 1254, 489, 188, 813, 1219, 418, 836],
     "little_girl_thoughtful": ["ash", 1254, 1254, 913, 186, 1219, 1219, 836, 1254],
-    "mara_happy": ["royal", 1254, 1254, 27, 44, 382, 1220, 0, 418],
-    "mara_thoughtful": ["royal", 1254, 1254, 427, 41, 835, 1222, 418, 836],
-    "lira_happy": ["royal", 1254, 1254, 868, 40, 1241, 1216, 836, 1254],
     "tumannitsa_calm": ["legend", 1254, 1254, 11, 107, 401, 1173, 0, 411],
     "tumannitsa_alert": ["legend", 1254, 1254, 412, 107, 806, 1174, 411, 823],
     "palach_dormant": ["legend", 1254, 1254, 825, 83, 1245, 1164, 823, 1254]};
@@ -369,7 +366,7 @@
       const member = cast[index];
       const originalSource = member && (member.src || pathFor(member.id, member.pose));
       const key = originalSource && originalSource.split("/").pop().replace(/\.png$/, "");
-      const sheet = member && (fullBody[member.pose] || updated[key]);
+      const sheet = member && (fullBody[member.pose] || updated[member.id + "_" + member.pose] || updated[key]);
 
       const source = sheet ? 'assets/poses/' + sheet[0] + '.png' :
         originalSource;
