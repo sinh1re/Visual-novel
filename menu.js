@@ -1,5 +1,9 @@
 (() => {
   const stage=document.getElementById('novelWindow');
+  // Let the engine run its normal UI if a new template lacks a menu dependency.
+  if (!stage?.querySelector('.topbar-left') ||
+      !['uiFrame','textBox','dialog','choices'].every(id=>document.getElementById(id))) return;
+  const graph=['btnStats','btnShowFullGraph','statsPanel'].map(id=>document.getElementById(id));
   const menu=document.createElement('section');
   menu.className='fire-menu';
   menu.setAttribute('aria-label','Главное меню');
@@ -16,6 +20,7 @@
       <div class="fire-notes" hidden><h2>Об игре</h2><p>Кайрен мечтает стать Искателем. Его путь начинается в Плесах, в день Испытания Чаши.</p><p>Нажимайте на текст, чтобы продолжить. Выбирайте действия героя — от них зависят его карма и одна из четырёх концовок.</p><button class="back">Назад</button></div>
     </div>
     <footer>Визуальная новелла &nbsp; ◆ &nbsp; 12+</footer>`;
+  menu.hidden=true;
   stage.append(menu);
   const find=s=>menu.querySelector(s);
   for(let i=0;i<24;i++){
@@ -36,7 +41,10 @@
     const choosing=!choices.classList.contains('hidden') && choices.querySelector('button');
     const line=text.textContent.trim();
     if(!line && !choosing)return;
-    if(!window.STORY?.scenes){menu.hidden=true;ui.inert=false;return}
+    if(!Array.isArray(window.STORY?.scenes))return;
+    find('.open-graph').hidden=!graph.every(Boolean);
+    menu.hidden=false;
+    ui.inert=true;
     const opening=window.STORY.scenes.find(s=>s.id==='prologue')?.actions.find(a=>a.type==='text')?.text;
     if(choosing || line!==opening)find('.begin').textContent='Продолжить';
     find('.open-graph').disabled=find('.begin').disabled=false;
@@ -46,7 +54,6 @@
   observer.observe(text,{childList:true,subtree:true,characterData:true});
   observer.observe(choices,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   ready();
-  ui.inert=true;
   const notes=open=>{
     find('.fire-notes').hidden=!open;
     find('.begin').hidden=find('.about').hidden=open;
@@ -54,8 +61,8 @@
   };
   home.onclick=e=>{e.stopPropagation();menu.hidden=false;ui.inert=true;find('.begin').textContent='Продолжить';find('.begin').focus()};
   find('.open-graph').onclick=()=>{
-    document.getElementById('btnStats').click();
-    document.getElementById('btnShowFullGraph').click();
+    graph[0]?.click();
+    graph[1]?.click();
   };
   find('.about').onclick=()=>notes(true);
   find('.back').onclick=()=>notes(false);
@@ -66,7 +73,7 @@
   };
   for(const event of ['pointerdown','pointerup','click','touchstart','touchend'])menu.addEventListener(event,e=>e.stopPropagation());
   document.addEventListener('keydown',e=>{
-    if(menu.hidden || !document.getElementById('statsPanel').classList.contains('hidden'))return;
+    if(menu.hidden || (graph[2] && !graph[2].classList.contains('hidden')))return;
     if(e.key==='Escape'&&!find('.fire-notes').hidden)notes(false);
     if(e.key==='Enter'&&!menu.contains(document.activeElement))find('.begin').click();
     e.stopImmediatePropagation();
@@ -77,6 +84,7 @@
 (() => {
   const stage=document.getElementById('novelWindow');
   const box=document.getElementById('textBox');
+  if(!stage?.querySelector('#bgLayer') || !box)return;
   const heading=document.createElement('div');
   heading.className='opening-heading';
   heading.textContent='Пролог · Уголёк для соседа';
@@ -108,7 +116,8 @@
     const line=box.textContent.trim();
     const tone=cues.get(line)||(!line && stage.dataset.dawn==='hearth'?'hearth':'');
     stage.dataset.dawn=tone;
-    document.getElementById('blurBgLayer').dataset.tone=tone;
+    const blur=document.getElementById('blurBgLayer');
+    if(blur)blur.dataset.tone=tone;
   }
   lighting();
   new MutationObserver(lighting).observe(box,{childList:true,subtree:true,characterData:true});

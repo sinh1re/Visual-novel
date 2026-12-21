@@ -15,6 +15,8 @@
 
   // The actual PNG bounds keep transparent margins from shrinking or jumping between poses.
   const bounds = window.FIRE_SEEKER_SPRITE_BOUNDS;
+  if (![stage,original,dialog,choices,name,text,topbar,bounds,document.getElementById("bgLayer")].every(Boolean)
+      || !window.ResizeObserver) return;
   const layer = document.createElement("div");
   layer.className = "portrait-layer";
   layer.setAttribute("aria-hidden", "true");
@@ -32,7 +34,7 @@
     return { slot, image, shade };
   });
   stage.append(layer);
-  stage.classList.add("release-portraits");
+
 
   function getDefinitions() {
     return window.STORY && window.STORY.assets && window.STORY.assets.characters;
@@ -321,6 +323,9 @@
     const colour=night?"hue-rotate(7deg) saturate(.87)":dusk?"sepia(.08)":"";
     slot.style.setProperty("--light",`brightness(${exposure*ambient}) saturate(${chroma}) ${colour}`);
     slot.style.setProperty("--fall",((50-x)*.13)+"%");
+    if(stage.dataset.speaker==="strannik"){
+      slot.style.setProperty("--light", "brightness(1.09) contrast(1.08) saturate(.91)");
+    }
     const shade=entry.shade;
     shade.dataset.key=dusk&&key==="sky"?"sun":key;
     shade.style.opacity=Math.min(.65,strength+(night || dusk ? .12 : 0));
@@ -333,7 +338,13 @@
   function render() {
     frame = 0;
     definitions = getDefinitions();
-    if (!definitions) return;
+    if (!definitions || !Array.isArray(window.STORY?.scenes)) {
+      stage.classList.remove("release-portraits");
+      layer.hidden=true;
+      return;
+    }
+    layer.hidden=false;
+    stage.classList.add("release-portraits");
 
     const snap = n => Math.round(n * devicePixelRatio) / devicePixelRatio;
     const stageRect = stage.getBoundingClientRect();
@@ -343,6 +354,7 @@
     const top = Math.max(0, barRect.bottom - stageRect.top);
     const available = Math.max(0, bottom - top);
     const cast = getCast();
+    stage.dataset.speaker=cast[0]?.id || "";
     const speaking = choices.classList.contains("hidden") && !name.classList.contains("hidden") && name.textContent.trim();
     stage.dataset.angle = speaking ? (cast[0]?.id===hero ? "hero" : ["village_elder","gart","council_clerk"].includes(cast[0]?.id) ? "third" : "partner") : "wide";
     const place = background.src.split("/").pop().split(".")[0];

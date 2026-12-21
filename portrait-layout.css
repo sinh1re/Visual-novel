@@ -63,8 +63,6 @@
   background-color:#704329;
   outline: 1px solid #ffd698;
 }
-.route-map { color:#ffda99; text-decoration:none; }
-.route-map svg { width:1.15em; height:1.15em; }
 @media (max-height: 550px) {
   #choices .choiceBtn { min-height:32px; padding:.3em .5em; }
   #choices .choicePanel, #dialog { padding:.48em; }
@@ -123,4 +121,19 @@
 }
 .portrait-slot .incident-light[data-key=sky] img {
   filter:url("#portrait-detail") saturate(.72) brightness(1.18);
+}
+
+/* Reduce background detail behind the speaker without blurring the actual portrait. */
+#novelWindow:is([data-speaker=strannik],[data-speaker=village_elder],[data-speaker=anselm],[data-speaker=road_master],[data-speaker=council_chairman]) .portrait-layer::before {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 66% 64% at 50% 42%,#110f1db0,transparent 95%);
+  backdrop-filter:blur(1.35px) saturate(.78);
+  mask-image:radial-gradient(ellipse 80% 75% at 50% 42%,black 47%,transparent);
+}
+#novelWindow[data-speaker=strannik] .portrait-layer::before {
+  background:radial-gradient(ellipse 74% 69% at 50% 42%,#101722cf,transparent);
+  backdrop-filter:blur(2px) saturate(.66);
+}
+.portrait-slot:is([data-character=strannik],[data-character=village_elder],[data-character=anselm]) {
+  filter:drop-shadow(1px 5px 5px #0f0b0a7d);
 }
