@@ -9,7 +9,6 @@ engine.optimized=false
 transition=fade
 
 [bg]
-forge_night file=assets/backgrounds/forge_night.png
 marsh_sign file=assets/backgrounds/marsh_sign.png
 blocked file=assets/backgrounds/blocked.png
 ancient_hall file=assets/backgrounds/ancient_hall.webp
@@ -200,7 +199,7 @@ bg ash_village
 "Искатели везут пламя туда, где его ждут. А кому его вручить, решает Совет. На Пепельном Шипе своей Чаши так и не дождались. Там по ночам дежурят у жаровни по двое."
 bg village_square
 "Каждую весну в Плесах проходит Испытание. Юноши и девушки подносят ладони к Чаше. К кому потянется пламя, того гильдия приглашает учиться."
-bg forge_night
+bg gart_smithy
 "В ту ночь в доме кузнеца Гарта и травницы Лиры долго горел свет. Их шестнадцатилетний сын Кайрен мечтал стать Искателем. Первым делом он отнёс бы огонь на Пепельный Шип."
 "Кайрен знал, как по цвету железа угадать жар горна. Знал, как сберечь искру под дождём. Но что он будет делать, если Чаша промолчит?"
 bg village_square

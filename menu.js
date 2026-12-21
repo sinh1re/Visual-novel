@@ -81,12 +81,35 @@
   heading.className='opening-heading';
   heading.textContent='Пролог · Уголёк для соседа';
   stage.append(heading);
-  let lines;
+  const light=document.createElement('div');
+  light.className='scene-light';
+  light.setAttribute('aria-hidden','true');
+  stage.querySelector('#bgLayer').after(light);
+  let cues;
+  function lightCues(){
+    const map=new Map();
+    function add(id,tones){
+      const beats=STORY.scenes.find(s=>s.id===id)?.actions.filter(a=>a.type==='text'||a.type==='say')||[];
+      beats.forEach((beat,i)=>{
+        const tone=typeof tones==='string'?tones:tones[i];
+        if(tone)map.set(beat.text.trim(),tone);
+      });
+    }
+    add('prologue',{0:'night',1:'early',7:'home',8:'home'});
+    add('quietHome',{1:'home',2:'home',3:'home',4:'home'});
+    add('quietGuard',{1:'early',2:'early',3:'early',4:'sunset'});
+    for(const id of ['s51','x51_0','x51_1','s52','x52_0'])add(id,'hearth');
+    add('E2',{0:'early',1:'early',2:'early',3:'early'});
+    return map;
+  }
   function lighting(){
     if(!window.STORY?.scenes)return;
-    lines ||= STORY.scenes.find(s=>s.id==='prologue').actions.filter(a=>a.type==='text').map(a=>a.text);
-    const i=lines.indexOf(box.textContent.trim());
-    stage.dataset.dawn=i===0?'night':i===1?'early':i===7||i===8?'home':'';
+    cues ||= lightCues();
+    const line=box.textContent.trim();
+    const tone=cues.get(line)||(!line && stage.dataset.dawn==='hearth'?'hearth':'');
+    stage.dataset.dawn=tone;
+    document.getElementById('blurBgLayer').dataset.tone=tone;
   }
+  lighting();
   new MutationObserver(lighting).observe(box,{childList:true,subtree:true,characterData:true});
 })();
