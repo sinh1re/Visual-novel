@@ -321,6 +321,7 @@
         { src: "engine/game-host.js", requires: ["VN_GAME_HOST.GAME_FRAME_PERMISSIONS_POLICY:string", "VN_GAME_HOST.applyGameFrameSecurity:function", "VN_GAME_HOST.createGameHost:function"] },
         { src: "engine/story-analysis.js", requires: ["VN_STORY_ANALYSIS.extractAliasId:function", "VN_STORY_ANALYSIS.computeTextInfo:function", "VN_STORY_ANALYSIS.computeStoryStats:function"] },
         { src: "engine/story-graph.js", requires: ["VN_STORY_GRAPH.forEachOutgoingTarget:function", "VN_STORY_GRAPH.buildAdjacency:function", "VN_STORY_GRAPH.findReachableNodes:function", "VN_STORY_GRAPH.findSceneReachability:function", "VN_STORY_GRAPH.findCyclesSCC:function"] },
+        { src: "save-update.js" },
         { src: "engine/engine.js", requires: ["VN_ENGINE_READY:true"] }
       ];
 

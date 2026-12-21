@@ -58,7 +58,6 @@
 }
 #blurBgLayer:is([data-tone=home],[data-tone=night]){filter:brightness(.38)}
 #blurBgLayer:is([data-tone=hearth],[data-tone=early],[data-tone=sunset]){filter:brightness(.68)}
-#novelWindow:is([data-dawn=hearth],[data-dawn=early],[data-dawn=sunset]) .portrait-layer{filter:brightness(.88) sepia(.09)}
 
 /* Looking back from the bench, the arch and forge exchange sides. */
 [data-dawn=home][data-reverse=true] .scene-light{

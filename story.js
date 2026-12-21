@@ -205,6 +205,13 @@ vulture file=assets/characters/vulture_calm.png name="Стервятник"
 vulture emotion=alert file=assets/characters/vulture_alert.png
 
 [var]
+bridge = 0
+testimony = 0
+craft = 0
+service = 0
+hearthFixed = 0
+tookFood = 0
+passage = 0
 recommended = 0
 karma = 0
 helped = 0
@@ -617,6 +624,7 @@ menu
 scene x16_0
 set karma = karma + 10
 "Рабочие пропускают Кайрена в торговый квартал."
+set bridge = 1
 goto s21
 
 scene x16_1
@@ -730,11 +738,13 @@ menu
 scene x21_0
 set karma = karma + 5
 "Веск соглашается на честный ремонт и новый договор."
+set craft = 2
 goto s26
 
 scene x21_1
 set karma = karma - 10
 "Веск обнаруживает дефект после расчёта и требует объяснений."
+set craft = 3
 goto s27
 
 scene s22
@@ -874,6 +884,7 @@ scene x27_0
 set karma = karma + 10
 bg vesk_shop
 "Кайрен ремонтирует деталь в общей кузнице и начинает восстанавливать доверие."
+set craft = 4
 goto s29
 
 scene x27_1
@@ -1118,6 +1129,7 @@ scene x37_0
 set karma = karma + 10
 bg guild_hall
 "Кайрен отказывается от покровительства и подаёт независимое прошение."
+set craft = 5
 goto s38
 
 scene x37_1
@@ -1143,6 +1155,7 @@ scene x38_0
 set karma = karma + 5
 bg council_entrance
 "Кайрен предоставляет честное описание своего пути Совету."
+set testimony = 1
 goto s44
 
 scene x38_1
@@ -1190,6 +1203,7 @@ menu
 scene x40_0
 set karma = karma + 10
 "Кайрен приносит сведения о расхождениях; окончательные доказательства ещё предстоит получить у Печи."
+set testimony = 2
 goto s44
 
 scene x40_1
@@ -1242,6 +1256,7 @@ menu
 scene x42_0
 set karma = karma + 10
 "Фарран благодарит Кайрена и направляет его к Совету."
+set testimony = 3
 goto s44
 
 scene x42_1
@@ -1266,6 +1281,7 @@ scene x43_0
 set karma = karma + 5
 bg tournament_square
 "На прошении появляется последняя подпись. Теперь Кайрена примут в Совете."
+set testimony = 4
 goto s44
 
 scene x43_1
@@ -1280,29 +1296,72 @@ show council_chairman
 "Председатель раскладывает перед собой письма и расправляет ладонью загнутые уголки."
 bg council_hall_reverse
 council_chairman: "Кайрен из Плесов. Мы прочли всё, что о тебе прислали. Подойди ближе."
+if testimony == 4 -> witnessSign
+if testimony == 3 -> witnessGuard
+if testimony == 2 -> witnessBooks
+if craft == 5 -> witnessSeal
+if craft == 4 -> witnessDebt
+if bridge == 1 -> witnessBridge
+if craft == 2 -> witnessCrack
+if testimony == 1 -> witnessPetition
+goto ruling
+
+scene witnessSign
+council_chairman: "Фарран пишет, что ты утаил его знак. А ниже приписал своей рукой, что все шесть инструментов ты починил. Вторую строчку я тоже прочёл."
+goto ruling
+
+scene witnessGuard
+council_chairman: "Фарран узнал свой знак по двум зарубкам. Ты мог спрятать находку в карман. Вместо этого вернул её хозяину."
+goto ruling
+
+scene witnessBooks
+council_chairman: "Здесь твои копии. Под именем Мары видны чужие подписи. За эти листы тебе придётся отвечать перед всей гильдией. Ты всё же принёс их."
+goto ruling
+
+scene witnessSeal
+council_chairman: "Ты мог прийти сюда с печатью Мары. А пришёл с простым прошением, под которым стоит только твоё имя. За это я тебя уважаю."
+goto ruling
+
+scene witnessDebt
+council_chairman: "Веск написал про трещину, которую ты скрыл. И про то, как ты вернулся к верстаку и сам переделал деталь."
+goto ruling
+
+scene witnessBridge
+council_chairman: "Мастер с моста вспомнил тебя по рукам. Говорит, пока он забивал скобу, ты ни разу не отпустил балку."
+goto ruling
+
+scene witnessCrack
+council_chairman: "Веск уже отсчитал деньги, а ты показал ему трещину. На таком сгибе и держится иной раз целый мост."
+goto ruling
+
+scene witnessPetition
+council_chairman: "Я прочёл твоё прошение. Ты рассказал о своём пути как было. Не каждый решится поставить подпись под таким письмом."
+goto ruling
+
+scene ruling
 if karma < 10 -> x44_0
 if karma < 15 -> x44_1
 if karma < 25 -> x44_2
 goto x44_3
 
 scene x44_0
-bg council_hall
-"Совет направляет Кайрена на Пепельный Шип."
+bg council_hall_reverse
+council_chairman: "Пока я не могу доверить тебе огонь целой деревни. На Пепельном Шипе у жаровни дежурят ночами. Смени их. Я хочу услышать, что скажут о тебе они."
 goto s47
 
 scene x44_1
-bg council_hall
-"Кайрен становится странствующим работником."
+bg council_hall_reverse
+council_chairman: "Мне нужно знать, как ты работаешь без надзора. На большой дороге мастер отвечает за каждую скобу. Начни там."
 goto s53
 
 scene x44_2
-bg council_hall
-"Фарран берёт Кайрена на испытательную службу."
+bg council_hall_reverse
+council_chairman: "За работу твоих рук я спокоен. А вот доверят ли тебе спину товарищи? Фарран возьмёт тебя на испытательную службу."
 goto s55
 
 scene x44_3
-bg council_hall
-"Ансельм получает разрешение провести Кайрена к Печи."
+bg council_hall_reverse
+council_chairman: "Я готов поручиться за тебя перед гильдией. Ансельм, отведите его к Печи. Пусть теперь заговорит огонь."
 goto s57
 
 scene s45
@@ -1390,6 +1449,8 @@ goto s49
 scene x48_1
 bg ash_storage
 "Кайрен остаётся у жаровни. До смены он успевает починить ещё две решётки."
+set service = 1
+set karma = karma + 5
 goto s51
 
 scene s49
@@ -1413,6 +1474,8 @@ goto s50
 scene x49_1
 bg ash_village
 "Кайрен возвращает хлеб и идёт на запах древесного дыма."
+set service = 2
+set karma = karma + 5
 goto s51
 
 scene s50
@@ -1440,6 +1503,7 @@ bg ash_mountain_path
 "Птица расправляет крылья. Кайрен отступает и идёт обратно мимо склада."
 "Из-за поворота доносится знакомый скрип колёс."
 
+set tookFood = 1
 goto s47R
 
 scene s51
@@ -1460,6 +1524,7 @@ scene x51_0
 set karma = karma + 5
 bg ash_hearth
 "Кайрен замазывает последнюю щель. Впервые за вечер пламя стоит ровно."
+set hearthFixed = 1
 goto s52
 
 scene x51_1
@@ -1471,11 +1536,35 @@ scene s52
 hide all
 bg ash_hearth_reverse
 show ash_thorn_resident happy
-ash_thorn_resident: "Сегодня в Совет уходит письмо. Мы вписали туда и твоё имя."
+if shared == 1 -> letterBird
+if tookFood == 1 -> letterFood
+if service == 1 -> letterGrates
+if service == 2 -> letterWood
+ash_thorn_resident: "Мы отправим письмо в Совет. Расскажем, как всё было."
+goto x52_0
+
+scene letterBird
+ash_thorn_resident: "Я видел, как ты разломил свой хлеб. А чужой свёрток так и остался на камне. Завтра по той тропе пойдёт мой сын."
 bg ash_hearth
-kairen: "Что вы обо мне написали?"
-bg ash_hearth_reverse
-ash_thorn_resident: "То, что видели своими глазами."
+kairen: "Значит, ему будет что поесть."
+goto letterSupport
+
+scene letterFood
+ash_thorn_resident: "За жаровню спасибо. Только с тропы вернулся наш гонец. Там для него был оставлен хлеб. Что мне ему сказать?"
+bg ash_hearth
+kairen: "Я сам ему скажу."
+goto x52_0
+
+scene letterGrates
+ash_thorn_resident: "Две решётки за одну смену! А теперь и сквозь щели не дует. Сегодня я впервые смогу отойти от огня."
+goto letterSupport
+
+scene letterWood
+ash_thorn_resident: "Я думал, ты сдал дрова и ушёл. А ты вернулся, и вот уже час ни одна искра не вылетает из жаровни."
+goto letterSupport
+
+scene letterSupport
+ash_thorn_resident: "Девочка с тележкой просила вписать тебя в письмо Совету. Мы поставили свои имена рядом с её именем."
 goto x52_0
 
 scene x52_0
@@ -1593,6 +1682,7 @@ goto s58
 scene x57_1
 bg council_hall
 "Кайрен направляется к другой части катакомб."
+set passage = 3
 goto s61
 
 scene s58
@@ -1615,6 +1705,7 @@ goto s59
 scene x58_1
 bg catacombs_entrance
 "Кайрен поворачивает к боковой двери. С той стороны тянет холодом."
+set passage = 3
 goto s61
 
 scene s59
@@ -1656,6 +1747,7 @@ scene x60_0
 set karma = karma + 15
 bg ancient_hall
 "Статуя уходит в нишу и открывает путь к Печи."
+set passage = 1
 goto s62
 
 scene x60_1
@@ -1667,6 +1759,7 @@ bg ribbon_hall
 "Кайрен пятится через зал лент к лестнице. За спиной оседает пыль."
 bg catacombs_entrance
 "Из-под боковой двери всё ещё тянет холодом."
+set passage = 2
 goto s57R
 
 scene s61
@@ -1702,17 +1795,45 @@ show anselm
 kairen: "На площади было так же тихо. А потом огонь погас."
 bg prayer_furnace_reverse
 anselm: "Вспомни, кому ты помогал этими руками. Теперь протяни их к огню."
+if passage == 1 -> recallKnots
+if passage == 2 -> recallStone
+if passage == 3 -> recallBars
+goto flame
+
+scene recallKnots
+bg prayer_furnace
+kairen: "Под пальцами будто до сих пор эти узлы. Я боялся порвать хоть одну ленту. Кто-то ведь завязывал её и о чём-то просил."
+goto flame
+
+scene recallStone
+bg prayer_furnace
+kairen: "Всё слышу, как рвутся ленты. А ведь я даже не попробовал распутать последний узел."
+bg prayer_furnace_reverse
+anselm: "И всё-таки ты вернулся. Помнишь, как мы вместе поднимали решётку?"
+goto flame
+
+scene recallBars
+bg prayer_furnace
+kairen: "Когда мы поднимали решётку, я забыл про Печь. Только и думал, как бы вам пальцы не прищемило."
+goto flame
+
+scene flame
 if karma >= 45 -> x62_0
 goto x62_1
 
 scene x62_0
 bg prayer_furnace
 "Языки пламени выравниваются. Сквозь них проступают имена мастеров."
+bg prayer_furnace_reverse
+anselm: "Видишь, как огонь обходит твои мозоли? Он узнал руки, которые берегли чужой труд."
 goto s66
 
 scene x62_1
 bg prayer_furnace
 "Огонь отступает в глубину Печи. Ансельм кладёт руку Кайрену на плечо."
+kairen: "Я всё ждал, что она потянется ко мне. Как тогда, на площади."
+bg prayer_furnace_reverse
+anselm: "Ты и сейчас смотришь на свои ладони. А чьи имена были за пламенем, заметил?"
 goto s63
 
 scene s63
@@ -1747,16 +1868,29 @@ show anselm
 bg prayer_furnace_reverse
 anselm: "Мы не сможем держать эту дверь открытой долго."
 bg prayer_furnace
-kairen: "Я готов. Уберите засов."
+kairen: "На последней табличке было клеймо из Плесов. Я с детства видел его на соседской калитке. Как звали того мастера?"
 if karma >= 45 -> x64_0
 goto x64_1
 
 scene x64_0
 "Огонь тянется к пальцам Кайрена. В его свете на стене проступают имена."
+bg prayer_furnace_reverse
+anselm: "Вот и ответ. В первый раз ты ждал, что Печь назовёт твоё имя. Теперь спросил о чужом."
 goto s66
 
 scene x64_1
 "Дверь медленно закрывается. На ладонях Кайрена осталась только глиняная пыль."
+if passage == 2 -> tornAnswer
+goto dustAnswer
+
+scene tornAnswer
+bg prayer_furnace_reverse
+anselm: "Ты сберёг таблички. А просьбы на сорванных лентах нам уже не прочесть. Слышишь, как тихо стало?"
+goto s65
+
+scene dustAnswer
+bg prayer_furnace_reverse
+anselm: "Одну метку ты узнал. А там ещё целая стена безымянных работ. Печь не отдаст их тому, кто торопится уйти с первой разгадкой."
 goto s65
 
 scene s65
@@ -1906,12 +2040,22 @@ if confessed == 1 -> E3
 if karma <= -40 -> E4
 if proof == 1 -> verdict
 if shared == 1 -> community
+if hearthFixed == 1 -> community
 goto E3
+
 scene verdict
 if karma >= 40 -> E1
 goto E3
 scene community
 if helped == 0 -> E3
+if tookFood == 1 -> E3
+if shared == 1 -> communityTrust
+if hearthFixed == 0 -> E3
+if service == 1 -> communityTrust
+if service == 2 -> communityTrust
+goto E3
+
+scene communityTrust
 if karma >= 20 -> E2
 goto E3
 

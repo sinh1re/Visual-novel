@@ -96,9 +96,9 @@
       });
     }
     add('prologue',{0:'night',1:'early',7:'home',8:'home'});
-    add('quietHome',{1:'home',2:'home',3:'home',4:'home'});
-    add('quietGuard',{1:'early',2:'early',3:'early',4:'sunset'});
-    for(const id of ['s51','x51_0','x51_1','s52','x52_0'])add(id,'hearth');
+    add('quietHome',{0:'home',1:'home',2:'home',3:'home',4:'home'});
+    add('quietGuard',{0:'early',1:'early',2:'early',3:'early',4:'sunset'});
+    for(const id of ['s51','x51_0','x51_1','s52','x52_0','letterWood','letterBird','letterFood','letterGrates','letterSupport'])add(id,'hearth');
     add('E2',{0:'early',1:'early',2:'early',3:'early'});
     return map;
   }

@@ -25,9 +25,11 @@
     slot.hidden = true;
     image.alt = "";
     image.draggable = false;
-    slot.append(image);
+    const shade=document.createElement("div");
+    shade.className="incident-light";
+    slot.append(image,shade);
     layer.append(slot);
-    return { slot, image };
+    return { slot, image, shade };
   });
   stage.append(layer);
   stage.classList.add("release-portraits");
@@ -155,7 +157,7 @@
     57: "n/t q/q n/t q | t/m n",
     58: "n/book q/t | t/m n",
     59: "n/t q/q | n q",
-    60: "palach:n palach:b q | palach:n palach:b",
+    60: "palach:dormant palach:b q | palach:dormant palach:b",
     61: "n/t q/q | t/m e/a",
     62: "n q/t palms | n/m defeated/q",
     63: "n/t q/q | t/m n",
@@ -269,11 +271,63 @@
   }
 
   const background = document.getElementById("bgLayer");
+  // Ambient exposure, saturation, light position in the standing figure, intensity, colour.
+  // The key light is masked by the original transparent sprite on both camera angles.
   const lighting = {
-    fire: ["gart_smithy", "prayer_furnace", "ash_hearth", "torna_workshop", "ancient_hall"],
-    shade: ["marsh_sign", "misty_marsh", "ash_village", "ash_mountain_path", "forest_crossroads", "river_bank"],
-    dim: ["blocked", "catacombs_entrance", "side_catacombs", "ribbon_hall", "ash_storage"]
+    ancient_hall: [.86,.88,76,25,42,.35,"ember"],
+    anselm_archive: [.93,.88,24,76,18,.27,"sky"],
+    ash_hearth: [.89,.88,84,89,50,.44,"ember"],
+    ash_mountain_path: [.89,.88,84,76,28,.32,"sun"],
+    ash_storage: [.89,.84,23,70,26,.17,"sky"],
+    ash_village: [.91,.85,19,28,40,.24,"sun"],
+    blocked: [.78,.81,12,22,32,.48,"ember"],
+    catacombs_entrance: [.81,.83,19,78,40,.47,"ember"],
+    city_gate: [.99,.98,75,18,19,.14,"sky"],
+    council_entrance: [1,.99,16,19,24,.13,"sun"],
+    council_hall: [.93,.91,18,83,16,.39,"sky"],
+    country_road: [1,1,24,80,18,.10,"sun"],
+    forest_crossroads: [.93,.92,83,70,23,.18,"sun"],
+    gart_smithy: [.94,.96,94,5,47,.42,"ember"],
+    guard_training_yard: [1,.99,19,75,25,.12,"sun"],
+    guild_hall: [.91,.91,15,28,15,.24,"sky"],
+    lyra_garden: [1,1,13,16,21,.14,"sun"],
+    marsh_sign: [.88,.79,25,74,19,.20,"sky"],
+    misty_marsh: [.86,.77,77,85,23,.24,"sky"],
+    north_outpost: [.97,.93,25,65,21,.14,"sky"],
+    old_bridge: [1,1,16,76,23,.11,"sky"],
+    prayer_furnace: [.89,.98,43,12,47,.53,"ember"],
+    ribbon_hall: [.81,.83,83,16,44,.41,"ember"],
+    river_bank: [.98,.98,80,85,23,.16,"sun"],
+    river_ferry: [1,1,76,17,25,.13,"sky"],
+    roadside_workshop: [.93,.94,16,76,24,.23,"sun"],
+    side_catacombs: [.78,.81,75,84,39,.48,"ember"],
+    torna_workshop: [.97,.98,86,95,43,.32,"ember"],
+    tournament_square: [1,1,17,79,20,.12,"sun"],
+    vesk_shop: [.93,.92,73,74,19,.24,"sun"],
+    village_square: [1,1,24,21,23,.11,"sun"],
+    wanderer_shelter: [.91,.94,19,16,25,.29,"sun"]
   };
+  function lightFigure(entry, place, reverse, flipped) {
+    const {slot,image}=entry;
+    const profile=lighting[place];
+    if(!profile)return;
+    const [exposure,chroma,left,right,y,strength,key]=profile;
+    const tone=stage.dataset.dawn;
+    const night=tone==="home"||tone==="night";
+    const dusk=tone==="hearth"||tone==="sunset";
+    const dawn=tone==="early";
+    const x=reverse?right:left;
+    const ambient=night ? .82 : dusk ? .90 : dawn ? .94 : 1;
+    const colour=night?"hue-rotate(7deg) saturate(.87)":dusk?"sepia(.08)":"";
+    slot.style.setProperty("--light",`brightness(${exposure*ambient}) saturate(${chroma}) ${colour}`);
+    slot.style.setProperty("--fall",((50-x)*.13)+"%");
+    const shade=entry.shade;
+    shade.dataset.key=dusk&&key==="sky"?"sun":key;
+    shade.style.opacity=Math.min(.65,strength+(night || dusk ? .12 : 0));
+    shade.style.maskImage=`radial-gradient(ellipse 52% 64% at ${flipped?100-x:x}% ${y}%, black 2%, #0009 48%, transparent 100%)`;
+    if(shade.firstChild?.getAttribute("src")!==image.getAttribute("src"))shade.replaceChildren(image.cloneNode(false));
+    shade.firstChild.style.cssText=image.style.cssText;
+  }
   new MutationObserver(schedule).observe(background, {attributes:true, attributeFilter:["src"]});
 
   function render() {
@@ -293,7 +347,7 @@
     stage.dataset.angle = speaking ? (cast[0]?.id===hero ? "hero" : ["village_elder","gart","council_clerk"].includes(cast[0]?.id) ? "third" : "partner") : "wide";
     const place = background.src.split("/").pop().split(".")[0];
     stage.dataset.reverse = String(place.endsWith("_reverse"));
-    layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place.replace(/_reverse$/, ""))) || "day";
+    layer.dataset.light = place.replace(/_reverse$/, "");
 
     const portraitHeight = Math.min(available - 10, stageRect.height * .84, stageRect.width * 1.82);
     const margin = Math.min(4, stageRect.width * 0.01);
@@ -377,8 +431,9 @@
       slot.dataset.character = member.id;
       slot.dataset.pose = member.pose;
       slot.style.scale = member.pose === "speak" ? "-1 1" : "";
+      lightFigure(entry,layer.dataset.light,place.endsWith("_reverse"),member.pose==="speak");
       if (entry.fresh && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        image.animate([{opacity:.55, translate:"0 3px"}, {opacity:1, translate:"0 0"}],
+        slot.animate([{opacity:.55, translate:"0 3px"}, {opacity:1, translate:"0 0"}],
           {duration:210, easing:"ease-out"});
       }
       entry.fresh = false;
@@ -393,6 +448,7 @@
   // The original engine still owns script progression, visual actions and save restoration.
   // The presentation reacts to its committed dialogue, choice and character state.
   const observer = new MutationObserver(schedule);
+  observer.observe(stage,{attributes:true,attributeFilter:["data-dawn"]});
   observer.observe(original, { attributes: true, attributeFilter: ["class", "src", "data-char-id"] });
   observer.observe(name, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
   observer.observe(text, { childList: true, subtree: true, characterData: true });

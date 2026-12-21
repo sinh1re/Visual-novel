@@ -80,7 +80,7 @@
   position: absolute;
   left: 50%;
   bottom: 2px;
-  transform: translate(-50%, 32%);
+  transform: translate(calc(-50% + var(--fall,0%)), 32%);
   width: var(--shadow-width);
   height: var(--shadow-height);
   background: radial-gradient(ellipse closest-side, #170e09a8, #190f0a70 49%, transparent);
@@ -89,9 +89,6 @@
 .portrait-slot img {
   filter: url("#portrait-detail") var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
 }
-.portrait-layer[data-light="shade"] { --light: saturate(.86) hue-rotate(-4deg) brightness(.96); }
-.portrait-layer[data-light="fire"] { --light: sepia(.17) saturate(1.13) brightness(1.04); }
-.portrait-layer[data-light="dim"] { --light: brightness(.87) saturate(.83); }
 .portrait-slot[data-close="true"] {
   overflow:hidden;
   mask-image:linear-gradient(black 88%,transparent);
@@ -114,5 +111,16 @@
 
 #novelWindow[data-angle=hero] :is(#bgLayer,.scene-light) {scale:1.06;translate:2% -1%}
 #novelWindow[data-angle=partner] :is(#bgLayer,.scene-light) {scale:1.04;translate:-1% 0}
-#novelWindow[data-dawn=home] .portrait-layer {filter:brightness(.81) sepia(.17)}
 #novelWindow[data-angle=third] :is(#bgLayer,.scene-light) {scale:1.12;translate:1% 4%}
+.portrait-slot .incident-light {
+  position:absolute; inset:0; pointer-events:none;
+}
+.portrait-slot .incident-light[data-key=ember] img {
+  filter:url("#portrait-detail") sepia(.64) saturate(1.75) brightness(1.18);
+}
+.portrait-slot .incident-light[data-key=sun] img {
+  filter:url("#portrait-detail") sepia(.26) saturate(1.18) brightness(1.13);
+}
+.portrait-slot .incident-light[data-key=sky] img {
+  filter:url("#portrait-detail") saturate(.72) brightness(1.18);
+}
