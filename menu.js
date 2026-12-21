@@ -5,6 +5,7 @@
   menu.setAttribute('aria-label','Главное меню');
   menu.innerHTML=`
     <div class="embers" aria-hidden="true"></div>
+    <button class="open-graph" disabled>📊 Граф сюжета</button>
     <div class="fire-brand">
       <div class="ornament"><svg viewBox="0 0 32 40" fill="currentColor" aria-hidden="true"><path d="M13 1C19 14 2 15 3 27a13 13 0 0 0 26-2c-1-6-4-10-6-12 1 4 0 7-2 8C22 10 17 4 13 1Z"/><path fill="#59290f" d="M16 20c1 6-7 8-5 13s10 4 10-2c0-4-2-7-5-11Z"/></svg></div>
       <h1>Искатель<br><span>огня</span></h1>
@@ -38,7 +39,7 @@
     if(!window.STORY?.scenes){menu.hidden=true;ui.inert=false;return}
     const opening=window.STORY.scenes.find(s=>s.id==='prologue')?.actions.find(a=>a.type==='text')?.text;
     if(choosing || line!==opening)find('.begin').textContent='Продолжить';
-    find('.begin').disabled=false;
+    find('.open-graph').disabled=find('.begin').disabled=false;
     observer.disconnect();
   };
   const observer=new MutationObserver(ready);
@@ -52,6 +53,10 @@
     find(open?'.back':'.about').focus();
   };
   home.onclick=e=>{e.stopPropagation();menu.hidden=false;ui.inert=true;find('.begin').textContent='Продолжить';find('.begin').focus()};
+  find('.open-graph').onclick=()=>{
+    document.getElementById('btnStats').click();
+    document.getElementById('btnShowFullGraph').click();
+  };
   find('.about').onclick=()=>notes(true);
   find('.back').onclick=()=>notes(false);
   find('.begin').onclick=()=>{
@@ -61,7 +66,7 @@
   };
   for(const event of ['pointerdown','pointerup','click','touchstart','touchend'])menu.addEventListener(event,e=>e.stopPropagation());
   document.addEventListener('keydown',e=>{
-    if(menu.hidden)return;
+    if(menu.hidden || !document.getElementById('statsPanel').classList.contains('hidden'))return;
     if(e.key==='Escape'&&!find('.fire-notes').hidden)notes(false);
     if(e.key==='Enter'&&!menu.contains(document.activeElement))find('.begin').click();
     e.stopImmediatePropagation();
@@ -81,7 +86,7 @@
     if(!window.STORY?.scenes)return;
     lines ||= STORY.scenes.find(s=>s.id==='prologue').actions.filter(a=>a.type==='text').map(a=>a.text);
     const i=lines.indexOf(box.textContent.trim());
-    stage.dataset.dawn=i===0?'night':i===1||i===7||i===8?'early':'';
+    stage.dataset.dawn=i===0?'night':i===1?'early':i===7||i===8?'home':'';
   }
   new MutationObserver(lighting).observe(box,{childList:true,subtree:true,characterData:true});
 })();

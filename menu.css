@@ -32,3 +32,9 @@
  display:block;position:absolute;top:15%;width:100%;text-align:center;z-index:4;
  color:#ffe5af;text-shadow:0 2px 6px #000;font:5.7cqw Georgia,serif;pointer-events:none;
 }
+
+.fire-menu button.open-graph{position:absolute;top:2%;right:4%;z-index:5;min-height:34px;font:14px Georgia,serif;padding:7px 12px}
+#statsPanel:not(.hidden){z-index:1000}
+#novelWindow .topbar-right{gap:min(1.3cqw,7px)}
+#novelWindow #volume{width:12cqw;min-width:0}
+#novelWindow .topbar .icon-btn{width:min(10.5cqw,42px);min-width:0;padding:0}

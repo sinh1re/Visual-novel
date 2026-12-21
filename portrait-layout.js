@@ -96,7 +96,7 @@
   // Commas step through successive reactions within a single outcome.
   const direction = {
     prologue: "n n n n n n n q palms walk",
-    1: "n n/lira:pendant palms defeated/u defeated/lira:a | t/gart:q a/i walk",
+    1: "n palms defeated | t/gart:q a/i walk",
     2: "n/t q/lira:q | t/m n/lira:h",
     3: "a/a e/t q/village_elder:s | t/h t/village_elder:t",
     4: "n/n n/t q/q | t/m n/lira:t",
@@ -193,8 +193,8 @@
     "s8.1":"village_elder:talking", "s14.1":"caravan_driver:talking", "s23.1":"strannik:neutral", "s23.2":"strannik:talking",
     "s32.2":"mara:speak", "x32_1.1":"mara:seal", "x35_1.2":"farran:amused",
     "x44_2.1":"farran:orders", "x44_3.1":"anselm:book",
-    "x66_0.1":"council_chairman:serious", "x68_0.1":"council_chairman:neutral",
-    "x47_1.2":"ash_thorn_resident:talking", "E2.3":"little_girl:laughing", "E2.4":"kairen:laughing", "s47.2":"little_girl:thoughtful", "x47_1.1":"kairen:walk",
+    "x66_0.1":"council_chairman:serious", "x68_0.1":"kairen:letter",
+    "x47_1.2":"ash_thorn_resident:talking", "E1.3":"kairen:hammer", "E2.3":"little_girl:thoughtful", "E2.4":"kairen:laughing", "s47.2":"little_girl:thoughtful", "x47_1.1":"kairen:walk",
     "s15R":"kairen:thoughtful", "s33R":"torna:talking",
     "s47R":"ash_thorn_resident:talking", "s57R":"anselm:talking"
   };
@@ -208,6 +208,11 @@
       if (overrides[scene.id]) {
         const [id,pose] = overrides[scene.id].split(":");
         for (const a of scene.actions) if (a.type==="text") cues.set(a.text.trim(),[{id,pose}]);
+        continue;
+      }
+      if (key.startsWith('quiet')) {
+        for(const a of scene.actions) if(a.type==="text")
+          cues.set(a.text.trim(),[{id:hero,pose:"thoughtful"}]);
         continue;
       }
       if (!direction[key]) continue;
@@ -249,7 +254,16 @@
     const speaker = !name.classList.contains("hidden") && name.textContent.trim();
     if (speaker) {
       const id = Object.keys(definitions).find(k=>definitions[k].name===speaker);
-      if (id) return [{id,pose:"talking"}];
+      if (id) {
+        const line = text.textContent.trim();
+        const pose = id==="mara" && line.startsWith("Я дам тебе печать") ? "seal" :
+          id==="little_girl" ? "thoughtful" :
+          id==="council_chairman" || id==="tournament_steward" ? "serious" :
+          id==="lira" && line.startsWith("Дай руку") ? "pendant" :
+          id==="farran" && line.startsWith("Возьми.") ? "orders" :
+          id==="tumannitsa" ? "alert" : "talking";
+        return [{id,pose}];
+      }
     }
     return cues.get(text.textContent.trim()) || [];
   }
@@ -275,6 +289,8 @@
     const top = Math.max(0, barRect.bottom - stageRect.top);
     const available = Math.max(0, bottom - top);
     const cast = getCast();
+    const speaking = choices.classList.contains("hidden") && !name.classList.contains("hidden") && name.textContent.trim();
+    stage.dataset.angle = speaking ? (cast[0]?.id===hero ? "hero" : ["village_elder","gart","council_clerk"].includes(cast[0]?.id) ? "third" : "partner") : "wide";
     const place = background.src.split("/").pop().split(".")[0];
     layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place)) || "day";
 

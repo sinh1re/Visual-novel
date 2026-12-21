@@ -111,3 +111,8 @@
 }
 /* Keep the viewport centered when focus moves from the menu. */
 #novelWindow { overflow: clip; }
+
+#novelWindow[data-angle=hero] #bgLayer {scale:1.24;translate:10% -3%}
+#novelWindow[data-angle=partner] #bgLayer {scale:1.29;translate:-11% 3%}
+#novelWindow[data-dawn=home] .portrait-layer {filter:brightness(.81) sepia(.17)}
+#novelWindow[data-angle=third] #bgLayer {scale:1.16;translate:1% 6%}
