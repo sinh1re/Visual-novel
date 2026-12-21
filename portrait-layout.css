@@ -102,7 +102,7 @@
 
 /* Match the softer painted poses to the sharper portrait sheets. */
 .portrait-slot[data-legacy="true"] img {
-  filter: url("#fine-detail") contrast(1.055) saturate(1.045) var(--light,brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
+  filter: var(--detail, url("#fine-detail")) contrast(1.055) saturate(1.045) var(--light,brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
 }
 /* Keep the viewport centered when focus moves from the menu. */
 #novelWindow { overflow: clip; }
@@ -136,4 +136,8 @@
 }
 .portrait-slot:is([data-character=strannik],[data-character=village_elder],[data-character=anselm]) {
   filter:drop-shadow(1px 5px 5px #0f0b0a7d);
+}
+
+.portrait-slot[data-character="village_elder"] {
+  --detail: url("#elder-detail");
 }
