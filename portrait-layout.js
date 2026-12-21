@@ -292,7 +292,8 @@
     const speaking = choices.classList.contains("hidden") && !name.classList.contains("hidden") && name.textContent.trim();
     stage.dataset.angle = speaking ? (cast[0]?.id===hero ? "hero" : ["village_elder","gart","council_clerk"].includes(cast[0]?.id) ? "third" : "partner") : "wide";
     const place = background.src.split("/").pop().split(".")[0];
-    layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place)) || "day";
+    stage.dataset.reverse = String(place.endsWith("_reverse"));
+    layer.dataset.light = Object.keys(lighting).find(key => lighting[key].includes(place.replace(/_reverse$/, ""))) || "day";
 
     const portraitHeight = Math.min(available - 10, stageRect.height * .84, stageRect.width * 1.82);
     const margin = Math.min(4, stageRect.width * 0.01);

@@ -59,3 +59,18 @@
 #blurBgLayer:is([data-tone=home],[data-tone=night]){filter:brightness(.38)}
 #blurBgLayer:is([data-tone=hearth],[data-tone=early],[data-tone=sunset]){filter:brightness(.68)}
 #novelWindow:is([data-dawn=hearth],[data-dawn=early],[data-dawn=sunset]) .portrait-layer{filter:brightness(.88) sepia(.09)}
+
+/* Looking back from the bench, the arch and forge exchange sides. */
+[data-dawn=home][data-reverse=true] .scene-light{
+ background:
+ radial-gradient(ellipse 29% 27% at 73% 36%,#192e55 0%,#233966ed 43%,transparent 84%),
+ radial-gradient(ellipse 23% 17% at 44% 15%,#fff9e2,#ffb16580 33%,transparent),
+ radial-gradient(ellipse 65% 54% at 5% 38%,#fff9ed 5%,#ffc677cf 28%,transparent 90%),
+ radial-gradient(ellipse 65% 23% at 17% 66%,#ffb47485,transparent),
+ linear-gradient(#504354,#756063 52%,#454256);
+}
+[data-dawn=hearth][data-reverse=true] .scene-light{
+ background:radial-gradient(ellipse 49% 35% at 90% 39%,#fff5db,#ffbd7599 32%,transparent),
+ radial-gradient(ellipse 28% 22% at 15% 34%,#ffe4b9,transparent),
+ linear-gradient(#766c91,#967e79 46%,#605871);
+}
