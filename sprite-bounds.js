@@ -47,119 +47,119 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/anselm_amused.png": [
   1024,
   1536,
-  166,
-  175,
-  787,
-  1471,
-  476.5
+  163,
+  168,
+  791,
+  1473,
+  477.0
  ],
  "assets/characters/anselm_neutral.png": [
   1024,
   1536,
-  266,
-  168,
-  762,
+  262,
+  164,
+  768,
   1472,
-  514.0
+  515.0
  ],
  "assets/characters/anselm_thoughtful.png": [
   1024,
   1536,
-  269,
-  180,
-  759,
-  1472,
-  514.0
+  265,
+  176,
+  767,
+  1474,
+  516.0
  ],
  "assets/characters/ash_thorn_resident_happy.png": [
   1024,
   1536,
-  290,
-  212,
-  736,
-  1472,
-  513.0
+  287,
+  209,
+  743,
+  1474,
+  515.0
  ],
  "assets/characters/ash_thorn_resident_neutral.png": [
   1024,
   1536,
-  286,
-  209,
-  737,
-  1472,
-  511.5
+  281,
+  208,
+  741,
+  1475,
+  511.0
  ],
  "assets/characters/caravan_driver_neutral.png": [
   1024,
   1536,
-  199,
-  101,
-  828,
-  1471,
-  513.5
+  192,
+  98,
+  831,
+  1474,
+  511.5
  ],
  "assets/characters/council_chairman_happy.png": [
   1024,
   1536,
-  260,
-  110,
-  766,
-  1471,
-  513.0
+  257,
+  105,
+  770,
+  1473,
+  513.5
  ],
  "assets/characters/council_chairman_irritated.png": [
   1024,
   1536,
-  275,
-  124,
-  763,
-  1472,
-  519.0
+  272,
+  121,
+  768,
+  1475,
+  520.0
  ],
  "assets/characters/council_chairman_neutral.png": [
   1024,
   1536,
   260,
-  110,
-  763,
-  1472,
-  511.5
+  107,
+  765,
+  1476,
+  512.5
  ],
  "assets/characters/council_chairman_surprised.png": [
   1024,
   1536,
-  254,
-  113,
-  786,
-  1472,
-  520.0
+  248,
+  108,
+  791,
+  1475,
+  519.5
  ],
  "assets/characters/council_clerk_happy.png": [
   1024,
   1536,
-  287,
-  148,
-  724,
-  1472,
-  505.5
+  286,
+  142,
+  728,
+  1476,
+  507.0
  ],
  "assets/characters/council_clerk_neutral.png": [
   1024,
   1536,
-  299,
-  150,
-  743,
-  1471,
-  521.0
+  297,
+  147,
+  746,
+  1475,
+  521.5
  ],
  "assets/characters/council_clerk_serious.png": [
   1024,
   1536,
-  285,
-  153,
-  704,
-  1471,
-  494.5
+  283,
+  150,
+  709,
+  1474,
+  496.0
  ],
  "assets/characters/farran_amused.png": [
   1024,
@@ -263,28 +263,28 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/lira_happy.png": [
   1024,
   1536,
-  278,
-  194,
-  724,
-  1472,
+  274,
+  191,
+  728,
+  1474,
   501.0
  ],
  "assets/characters/lira_neutral.png": [
   1024,
   1536,
-  299,
-  197,
-  720,
+  289,
+  192,
+  724,
   1471,
-  509.5
+  506.5
  ],
  "assets/characters/little_girl_frightened.png": [
   1024,
   1536,
-  374,
-  612,
-  660,
-  1471,
+  266,
+  17,
+  768,
+  1490,
   517.0
  ],
  "assets/characters/little_girl_happy.png": [
@@ -317,11 +317,11 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/mara_neutral.png": [
   1024,
   1536,
-  244,
-  160,
-  773,
-  1472,
-  508.5
+  242,
+  156,
+  774,
+  1476,
+  508.0
  ],
  "assets/characters/mara_talking.png": [
   1024,
@@ -407,92 +407,92 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/strannik_thoughtful.png": [
   1024,
   1536,
-  234,
-  131,
-  796,
-  1472,
-  515.0
+  229,
+  125,
+  803,
+  1475,
+  516.0
  ],
  "assets/characters/torna_laughing.png": [
   1024,
   1536,
-  201,
-  177,
-  708,
+  199,
+  172,
+  710,
   1472,
   454.5
  ],
  "assets/characters/torna_neutral.png": [
   1024,
   1536,
-  329,
-  172,
-  696,
-  1470,
+  326,
+  166,
+  699,
+  1471,
   512.5
  ],
  "assets/characters/torna_talking.png": [
   1024,
   1536,
-  314,
-  174,
-  704,
-  1472,
+  311,
+  162,
+  707,
+  1473,
   509.0
  ],
  "assets/characters/tournament_participant_neutral.png": [
   1024,
   1536,
-  261,
-  147,
-  766,
-  1473,
-  513.5
+  257,
+  144,
+  769,
+  1476,
+  513.0
  ],
  "assets/characters/tournament_participant_serious.png": [
   1024,
   1536,
-  293,
-  150,
-  728,
-  1472,
-  510.5
+  289,
+  146,
+  735,
+  1475,
+  512.0
  ],
  "assets/characters/tournament_participant_surprised.png": [
   1024,
   1536,
-  248,
-  156,
-  786,
-  1472,
-  517.0
+  243,
+  154,
+  790,
+  1476,
+  516.5
  ],
  "assets/characters/tournament_steward_happy.png": [
   1024,
   1536,
-  300,
-  154,
-  755,
-  1470,
-  527.5
+  294,
+  151,
+  759,
+  1474,
+  526.5
  ],
  "assets/characters/tournament_steward_irritated.png": [
   1024,
   1536,
-  301,
-  155,
-  822,
-  1472,
-  561.5
+  295,
+  150,
+  823,
+  1475,
+  559.0
  ],
  "assets/characters/tournament_steward_neutral.png": [
   1024,
   1536,
-  272,
-  152,
-  725,
-  1472,
-  498.5
+  269,
+  149,
+  730,
+  1475,
+  499.5
  ],
  "assets/characters/tumannitsa_alert.png": [
   1024,
@@ -515,56 +515,56 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/vesk_angry.png": [
   1024,
   1536,
-  164,
-  191,
-  853,
-  1471,
-  508.5
+  107,
+  14,
+  903,
+  1508,
+  505.0
  ],
  "assets/characters/vesk_laughing.png": [
   1024,
   1536,
-  136,
-  207,
-  901,
-  1472,
+  133,
+  200,
+  904,
+  1476,
   518.5
  ],
  "assets/characters/vesk_proud.png": [
   1024,
   1536,
-  177,
-  196,
-  839,
+  175,
+  190,
+  843,
   1472,
-  508.0
+  509.0
  ],
  "assets/characters/vesk_thoughtful.png": [
   1024,
   1536,
-  200,
-  173,
-  837,
+  197,
+  171,
+  842,
   1472,
-  518.5
+  519.5
  ],
  "assets/characters/village_elder_irritated.png": [
   1024,
   1536,
-  261,
-  192,
-  762,
-  1470,
-  511.5
+  256,
+  186,
+  768,
+  1475,
+  512.0
  ],
  "assets/characters/village_elder_neutral.png": [
   1024,
   1536,
-  262,
-  189,
-  758,
-  1471,
-  510.0
+  259,
+  185,
+  764,
+  1477,
+  511.5
  ],
  "assets/characters/village_elder_talking.png": [
   1024,

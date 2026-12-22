@@ -23,6 +23,21 @@
       <filter id="fine-detail" color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 7 -1 0 -1 0" divisor="3" preserveAlpha="true"/>
       </filter>
+      <filter id="focus-soft" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.32" result="localMean"/>
+        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="2.4" k3="-1.4" result="crisp"/>
+        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="focus-medium" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.12" result="localMean"/>
+        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="2.15" k3="-1.15" result="crisp"/>
+        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="focus-light" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="localMean"/>
+        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="1.65" k3="-0.65" result="crisp"/>
+        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
+      </filter>
     </defs>
   </svg>
 

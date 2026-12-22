@@ -85,7 +85,7 @@
 }
 .portrait-slot[data-character="tumannitsa"]::before { opacity:.22; }
 .portrait-slot img {
-  filter: url("#portrait-detail") var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
+  filter: var(--sprite-focus, url("#portrait-detail")) var(--light, brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
 }
 .portrait-slot[data-close="true"] {
   overflow:hidden;
@@ -102,7 +102,7 @@
 
 /* Match the softer painted poses to the sharper portrait sheets. */
 .portrait-slot[data-legacy="true"] img {
-  filter: var(--detail, url("#fine-detail")) contrast(1.055) saturate(1.045) var(--light,brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
+  filter: var(--sprite-focus, url("#portrait-detail")) var(--light,brightness(1.04)) drop-shadow(0 .55cqw .65cqw #160f0c55);
 }
 /* Keep the viewport centered when focus moves from the menu. */
 #novelWindow { overflow: clip; }
@@ -114,13 +114,13 @@
   position:absolute; inset:0; pointer-events:none;
 }
 .portrait-slot .incident-light[data-key=ember] img {
-  filter:url("#portrait-detail") sepia(.64) saturate(1.75) brightness(1.18);
+  filter:var(--sprite-focus, url("#portrait-detail")) sepia(.64) saturate(1.75) brightness(1.18);
 }
 .portrait-slot .incident-light[data-key=sun] img {
-  filter:url("#portrait-detail") sepia(.26) saturate(1.18) brightness(1.13);
+  filter:var(--sprite-focus, url("#portrait-detail")) sepia(.26) saturate(1.18) brightness(1.13);
 }
 .portrait-slot .incident-light[data-key=sky] img {
-  filter:url("#portrait-detail") saturate(.72) brightness(1.18);
+  filter:var(--sprite-focus, url("#portrait-detail")) saturate(.72) brightness(1.18);
 }
 
 /* Reduce background detail behind the speaker without blurring the actual portrait. */
@@ -138,9 +138,3 @@
   filter:drop-shadow(1px 5px 5px #0f0b0a7d);
 }
 
-.portrait-slot[data-character="village_elder"][data-pose="irritated"] {
-  --detail: url("#elder-detail");
-}
-.portrait-slot[data-character="village_elder"][data-pose="talking"] {
-  --detail: url("#portrait-detail");
-}
