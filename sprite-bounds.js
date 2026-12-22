@@ -569,11 +569,11 @@ window.FIRE_SEEKER_SPRITE_BOUNDS = {
  "assets/characters/village_elder_talking.png": [
   1024,
   1536,
-  251,
-  191,
-  775,
-  1470,
-  513.0
+  205,
+  8,
+  825,
+  1530,
+  515.0
  ],
  "assets/characters/vulture_alert.png": [
   1024,

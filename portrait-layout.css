@@ -138,6 +138,9 @@
   filter:drop-shadow(1px 5px 5px #0f0b0a7d);
 }
 
-.portrait-slot[data-character="village_elder"] {
+.portrait-slot[data-character="village_elder"][data-pose="irritated"] {
   --detail: url("#elder-detail");
+}
+.portrait-slot[data-character="village_elder"][data-pose="talking"] {
+  --detail: url("#portrait-detail");
 }
