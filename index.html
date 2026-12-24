@@ -5,41 +5,12 @@
   <!-- Ограничивает документы iframe: игры и CSS-пакеты остаются локальными либо на origin новеллы. -->
   <meta http-equiv="Content-Security-Policy" content="frame-src 'self' file: blob: data:" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Искатель огня</title>
+  <title>VN Engine (Offline)</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
 
   <link rel="stylesheet" href="engine/engine.css" />
-  <link rel="stylesheet" href="portrait-layout.css">
-  <link rel="stylesheet" href="menu.css">
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
-    <defs>
-      <filter id="portrait-detail" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" preserveAlpha="true"/>
-      </filter>
-      <filter id="elder-detail" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 6 -1 0 -1 0" divisor="2" preserveAlpha="true"/>
-      </filter>
-      <filter id="fine-detail" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 7 -1 0 -1 0" divisor="3" preserveAlpha="true"/>
-      </filter>
-      <filter id="focus-soft" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.32" result="localMean"/>
-        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="2.4" k3="-1.4" result="crisp"/>
-        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
-      </filter>
-      <filter id="focus-medium" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.12" result="localMean"/>
-        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="2.15" k3="-1.15" result="crisp"/>
-        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
-      </filter>
-      <filter id="focus-light" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="localMean"/>
-        <feComposite in="SourceGraphic" in2="localMean" operator="arithmetic" k2="1.65" k3="-0.65" result="crisp"/>
-        <feComposite in="crisp" in2="SourceAlpha" operator="in"/>
-      </filter>
-    </defs>
-  </svg>
 
   <div id="unsupportedBrowser" role="alert" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;align-items:center;justify-content:center;padding:32px;background:#111;color:#fff;font:20px/1.5 Arial,sans-serif;text-align:center;">
     Internet Explorer не поддерживается. Откройте проект в актуальном Microsoft Edge, Chrome или Firefox.
@@ -273,9 +244,6 @@
       if (warning) warning.style.display = "flex";
     })();
   </script>
-  <script src="sprite-bounds.js"></script>
-  <script src="portrait-layout.js"></script>
-  <script src="menu.js"></script>
   <script src="engine/story-sandbox-loader.js"></script>
   <script>
     (function() {
@@ -337,7 +305,6 @@
         { src: "engine/game-host.js", requires: ["VN_GAME_HOST.GAME_FRAME_PERMISSIONS_POLICY:string", "VN_GAME_HOST.applyGameFrameSecurity:function", "VN_GAME_HOST.createGameHost:function"] },
         { src: "engine/story-analysis.js", requires: ["VN_STORY_ANALYSIS.extractAliasId:function", "VN_STORY_ANALYSIS.computeTextInfo:function", "VN_STORY_ANALYSIS.computeStoryStats:function"] },
         { src: "engine/story-graph.js", requires: ["VN_STORY_GRAPH.forEachOutgoingTarget:function", "VN_STORY_GRAPH.buildAdjacency:function", "VN_STORY_GRAPH.findReachableNodes:function", "VN_STORY_GRAPH.findSceneReachability:function", "VN_STORY_GRAPH.findCyclesSCC:function"] },
-        { src: "save-update.js" },
         { src: "engine/engine.js", requires: ["VN_ENGINE_READY:true"] }
       ];
 
@@ -495,6 +462,45 @@
         }, Promise.resolve());
       }
 
+      // Подключает доверенное расширение после подготовки DOM движка, не задерживая историю ожиданием user.js или init.
+      function loadUserExtension() {
+        var root = null;
+
+        // Убирает частичный интерфейс и дублирует причину строкой для одинаковой диагностики во всех браузерах.
+        // Исходный объект ошибки остаётся вторым аргументом console.warn, чтобы консоль сохранила stack trace.
+        function reportUserError(error) {
+          if (root) root.remove();
+          var reason = error && error.message ? String(error.message) : String(error);
+          console.warn("[User] Расширение user.js отключено: " + reason, error);
+        }
+
+        loadScript("user.js", { optional: true }).then(function(result) {
+          if (!result.loaded) return;
+          var extension = window.VN_USER;
+          if (!extension || typeof extension.init !== "function") {
+            throw new Error("Ожидалась функция window.VN_USER.init(api).");
+          }
+
+          root = document.createElement("div");
+          root.id = "vn-user-root";
+          // Сосед app находится вне stage: нажатия расширения не доходят до обработчиков перелистывания и жестов сцены.
+          // Пустой слой пропускает нажатия; автор включает pointer-events только у собственных элементов.
+          root.style.cssText = "position:fixed;inset:0;z-index:40;pointer-events:none;";
+          document.body.appendChild(root);
+
+          var meta = window.STORY && window.STORY.meta;
+          // Это снимок идентификатора проекта и контейнер, а не доступ к изменяемому состоянию исполнителя.
+          var api = Object.freeze({
+            version: 1,
+            root: root,
+            projectId: meta && meta.projectId ? String(meta.projectId) : "",
+            isLocal: window.location.protocol === "file:"
+          });
+          // Bootstrap проходит эту точку один раз; restart истории не повторяет подключение счётчиков и создание UI.
+          return extension.init(api);
+        }).catch(reportUserError);
+      }
+
       // Показывает отдельные безопасные сообщения для ошибок сценария и обязательных файлов движка.
       function showBootstrapError(error) {
         var textBox = document.getElementById("textBox");
@@ -523,9 +529,9 @@
         .then(function() {
           return loadScriptsInOrder(ENGINE_SCRIPTS);
         })
+        .then(loadUserExtension)
         .catch(showBootstrapError);
     })();
   </script>
 </body>
 </html>
-
