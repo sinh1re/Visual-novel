@@ -107,9 +107,6 @@
 /* Keep the viewport centered when focus moves from the menu. */
 #novelWindow { overflow: clip; }
 
-#novelWindow[data-angle=hero] :is(#bgLayer,.scene-light) {scale:1.06;translate:2% -1%}
-#novelWindow[data-angle=partner] :is(#bgLayer,.scene-light) {scale:1.04;translate:-1% 0}
-#novelWindow[data-angle=third] :is(#bgLayer,.scene-light) {scale:1.12;translate:1% 4%}
 .portrait-slot .incident-light {
   position:absolute; inset:0; pointer-events:none;
 }
@@ -124,7 +121,7 @@
 }
 
 /* Reduce background detail behind the speaker without blurring the actual portrait. */
-#novelWindow:is([data-speaker=strannik],[data-speaker=village_elder],[data-speaker=anselm],[data-speaker=road_master],[data-speaker=council_chairman]) .portrait-layer::before {
+#novelWindow .portrait-layer:where(:has(.portrait-slot:not([hidden])))::before {
   content:""; position:absolute; inset:0;
   background:radial-gradient(ellipse 66% 64% at 50% 42%,#110f1db0,transparent 95%);
   backdrop-filter:blur(1.35px) saturate(.78);
@@ -134,7 +131,37 @@
   background:radial-gradient(ellipse 74% 69% at 50% 42%,#101722cf,transparent);
   backdrop-filter:blur(2px) saturate(.66);
 }
-.portrait-slot:is([data-character=strannik],[data-character=village_elder],[data-character=anselm]) {
+.portrait-slot[data-character] {
   filter:drop-shadow(1px 5px 5px #0f0b0a7d);
 }
 
+
+/* Full graph only. Zero direct show counts in this story.
+   Dialogue poses may use these same images outside the graph. */
+.char-emotions-container > span.cew[class]:has(img.char-emotion-thumbnail:is(
+  [data-vnv-story-img$="assets/characters/aldar_verin_neutral.png"], [src*="assets/characters/aldar_verin_neutral.png"],
+  [data-vnv-story-img$="assets/characters/aldar_verin_happy.png"], [src*="assets/characters/aldar_verin_happy.png"],
+  [data-vnv-story-img$="assets/characters/anselm_amused.png"], [src*="assets/characters/anselm_amused.png"],
+  [data-vnv-story-img$="assets/characters/council_chairman_happy.png"], [src*="assets/characters/council_chairman_happy.png"],
+  [data-vnv-story-img$="assets/characters/council_chairman_surprised.png"], [src*="assets/characters/council_chairman_surprised.png"],
+  [data-vnv-story-img$="assets/characters/council_clerk_happy.png"], [src*="assets/characters/council_clerk_happy.png"],
+  [data-vnv-story-img$="assets/characters/council_clerk_serious.png"], [src*="assets/characters/council_clerk_serious.png"],
+  [data-vnv-story-img$="assets/characters/farran_thoughtful.png"], [src*="assets/characters/farran_thoughtful.png"],
+  [data-vnv-story-img$="assets/characters/kairen_angry.png"], [src*="assets/characters/kairen_angry.png"],
+  [data-vnv-story-img$="assets/characters/kairen_talking.png"], [src*="assets/characters/kairen_talking.png"],
+  [data-vnv-story-img$="assets/characters/palach_dormant.png"], [src*="assets/characters/palach_dormant.png"],
+  [data-vnv-story-img$="assets/characters/road_master_happy.png"], [src*="assets/characters/road_master_happy.png"],
+  [data-vnv-story-img$="assets/characters/road_master_irritated.png"], [src*="assets/characters/road_master_irritated.png"],
+  [data-vnv-story-img$="assets/characters/strannik_amused.png"], [src*="assets/characters/strannik_amused.png"],
+  [data-vnv-story-img$="assets/characters/strannik_laughing.png"], [src*="assets/characters/strannik_laughing.png"],
+  [data-vnv-story-img$="assets/characters/strannik_thoughtful.png"], [src*="assets/characters/strannik_thoughtful.png"],
+  [data-vnv-story-img$="assets/characters/torna_laughing.png"], [src*="assets/characters/torna_laughing.png"],
+  [data-vnv-story-img$="assets/characters/tournament_participant_surprised.png"], [src*="assets/characters/tournament_participant_surprised.png"],
+  [data-vnv-story-img$="assets/characters/tournament_steward_happy.png"], [src*="assets/characters/tournament_steward_happy.png"],
+  [data-vnv-story-img$="assets/characters/tournament_steward_irritated.png"], [src*="assets/characters/tournament_steward_irritated.png"],
+  [data-vnv-story-img$="assets/characters/tumannitsa_calm.png"], [src*="assets/characters/tumannitsa_calm.png"],
+  [data-vnv-story-img$="assets/characters/vesk_laughing.png"], [src*="assets/characters/vesk_laughing.png"],
+  [data-vnv-story-img$="assets/characters/village_elder_irritated.png"], [src*="assets/characters/village_elder_irritated.png"],
+  [data-vnv-story-img$="assets/characters/village_elder_talking.png"], [src*="assets/characters/village_elder_talking.png"],
+  [data-vnv-story-img$="assets/characters/vulture_calm.png"], [src*="assets/characters/vulture_calm.png"]
+)) { display: none !important; }

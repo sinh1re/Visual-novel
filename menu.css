@@ -73,3 +73,6 @@
  radial-gradient(ellipse 28% 22% at 15% 34%,#ffe4b9,transparent),
  linear-gradient(#766c91,#967e79 46%,#605871);
 }
+
+.fire-menu:has(.fire-notes:not([hidden])) .fire-actions{width:90%;left:5%}.fire-notes{max-height:84cqh;text-align:left;outline:none}.fire-notes h2{text-align:center}.fire-notes:focus-visible{outline:1px solid #ffdc91}
+.fire-notes{font-size:min(3.75cqw,2.25cqh);line-height:1.32}.fire-notes p{margin:1.3cqh 0}.fire-notes button{min-height:6cqh;background:#291c12}

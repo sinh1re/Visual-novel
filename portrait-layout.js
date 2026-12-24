@@ -63,7 +63,6 @@
     "aldar_verin_talking": ["roadside", 1254, 1254, 41, 131, 357, 1110, 0, 367],
     "caravan_driver_talking": ["roadside", 1254, 1254, 368, 134, 786, 1107, 367, 799],
     "vesk_talking": ["roadside", 1254, 1254, 801, 122, 1236, 1110, 799, 1254],
-    "strannik_talking": ["keepers", 1254, 1254, 6, 106, 422, 1133, 0, 424],
     "anselm_talking": ["keepers", 1254, 1254, 435, 123, 830, 1136, 424, 832],
     "farran_talking": ["keepers", 1254, 1254, 834, 114, 1248, 1135, 832, 1254],
     "torna_talking": ["craft", 1254, 1254, 9, 132, 417, 1191, 0, 417],
@@ -242,6 +241,7 @@
 
   function getCast() {
     return currentCast().map(member => {
+      if (member.id === "strannik" && member.pose === "talking") return {id:"strannik",pose:"neutral"};
       if (member.id !== "mara") return member;
       const pose = member.src ? member.src.split("mara_").pop().split(".")[0] : member.pose;
       const replacement = {angry:"stern", talking:"speak", laughing:"laugh"}[pose];

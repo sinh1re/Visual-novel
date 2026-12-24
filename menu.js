@@ -17,7 +17,7 @@
     <div class="fire-actions">
       <button class="begin" disabled>Начать историю</button>
       <button class="about">Об игре</button>
-      <div class="fire-notes" hidden><h2>Об игре</h2><p>Кайрен мечтает стать Искателем. Его путь начинается в Плесах, в день Испытания Чаши.</p><p>Нажимайте на текст, чтобы продолжить. Выбирайте действия героя — от них зависят его карма и одна из четырёх концовок.</p><button class="back">Назад</button></div>
+      <div class="fire-notes" hidden><h2>Об игре</h2><p>«Искатель огня» — визуальная новелла о юном сыне кузнеца, живущем в деревне Плесы. Когда священное пламя гаснет во время ежегодного Испытания, Кайрен решает узнать, достоин ли он звания Искателя. На пути в Каменный Брод его ждут встречи со странниками, мастерами, торговцами и хранителями древних знаний. Игрок может искать признание через ремесло, службу, испытания и помощь людям; каждое решение изменяет отношение окружающих и открывает новые возможности. Путешествие ставит героя перед вопросом: важнее получить почётное звание или заслужить уважение своими поступками?</p><p>Нажимайте на текст, чтобы продолжить. Выбирайте действия героя — от них зависят его карма и одна из четырёх концовок.</p><button class="back">Назад</button></div>
     </div>
     <footer>Визуальная новелла &nbsp; ◆ &nbsp; 12+</footer>`;
   menu.hidden=true;
@@ -57,7 +57,9 @@
   const notes=open=>{
     find('.fire-notes').hidden=!open;
     find('.begin').hidden=find('.about').hidden=open;
-    find(open?'.back':'.about').focus();
+    find('.fire-brand').hidden=open; find('.open-graph').hidden=open||!graph.every(Boolean);
+    const panel=find('.fire-notes');panel.tabIndex=-1;
+    if(open){panel.scrollTop=0;panel.focus({preventScroll:true});}else find('.about').focus();
   };
   home.onclick=e=>{e.stopPropagation();menu.hidden=false;ui.inert=true;find('.begin').textContent='Продолжить';find('.begin').focus()};
   find('.open-graph').onclick=()=>{
